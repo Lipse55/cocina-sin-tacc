@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cocina Sin TACC para chicos</title>
+<meta name="claude:search" content="App de cocina para familias con un nene celíaco: recetas sin gluten (sin TACC) fáciles, prácticas y elaboradas, explicadas paso a paso con información nutricional aproximada. Trae un menú semanal de desayunos, almuerzos, meriendas, snacks y cenas basado en cocinar un día y freezar, con sesión de cocina guiada y tiempos de freezer. Se organiza en mundos: Recetas, Mundo Choclito para el chico, Mundo Mamá con compras, presupuesto, videos e información, y ¿Lo puede comer?. Permite sacar una foto de una etiqueta para revisar si tiene el sello sin gluten. Incluye una sección para el chico con un personaje doctor choclo que habla, un cuento, juegos y un buscador de recetas con dibujos que explican la celiaquía. Tiene un ayudante con forma de choclo que responde preguntas frecuentes y un buzón de sugerencias. Incluye lista de compras con casilleros que se arma sola desde las recetas, guía de nutrición infantil y consejos para evitar la contaminación cruzada en casa. Parecido a un recetario digital o planificador de comidas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10232a);--ink:light-dark(#14262d,#eef4f5);--soft:light-dark(#5a6b71,#a9bcc1);--sun:#FFC93C;--teal:light-dark(#0F4C5C,#0b3a46);--tom:#E4572E;--card:light-dark(#fff,#16313a);--line:light-dark(#e3e8ea,#2a4751);--tint:light-dark(#FFF6DC,#1d3a43)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sun);color:#14262d;padding:22px 0 0}
+header h1{font-size:clamp(30px,7vw,46px);font-weight:900;letter-spacing:-.5px}
+header p{margin:6px 0 16px;font-weight:600;max-width:34em}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+nav button{flex:none;border:0;background:transparent;color:#14262d;font-weight:800;padding:12px 16px;min-height:44px;border-radius:14px 14px 0 0;font-size:16px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav .homeb{background:#14262d;color:#fff;border-radius:99px;min-height:40px;margin:0 4px 6px 0;padding:8px 14px}
+#wtitle{font-size:20px;font-weight:900;margin:0 0 8px}
+</style>
+<header>
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:12px"><svg width="64" height="64" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><use href="#choclin"/></svg><h1 id="hTitle" style="cursor:pointer">Cocina Sin TACC</h1></div>
+    <p id="hSub">Comidas seguras y felices para tu peque celíaco.</p>
+    <nav id="wnav" class="scroll" aria-label="Secciones"></nav>
+  </div>
+</header>
+
+<style>
+section.tab{display:none;padding:20px 0 48px}section.tab.on{display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:2px solid var(--teal);background:transparent;color:var(--ink);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:800}
+:root .chip{border-color:light-dark(#0F4C5C,#7fc3d2)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.rc{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;color:var(--ink);display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.rc h3{font-size:20px;font-weight:900}
+.rc .d{color:var(--soft);font-size:15px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:800}
+.tag{padding:3px 10px;border-radius:99px;background:var(--tint)}
+.lv-Fácil{background:#d8f3e3;color:#0d5a32}.lv-Práctica{background:#ffe7a8;color:#6b4a00}.lv-Elaborada{background:#ffd9cc;color:#8a2a0e}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+</style>
+<main class="wrap">
+<style>
+.worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px 0 8px}
+.world{border:0;border-radius:28px;padding:18px 12px 16px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#14262d;box-shadow:0 6px 0 rgba(0,0,0,.12);position:relative;overflow:hidden}
+.world b{font-size:clamp(19px,4.6vw,24px);font-weight:900;line-height:1.1}
+.world span{font-size:14px;font-weight:700;opacity:.8}
+.world .ic{font-size:64px;line-height:1;height:84px;display:grid;place-items:center}
+.world:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.hello{font-size:18px;font-weight:700;margin:4px 0 0}
+</style>
+<section class="tab on" id="home">
+  <p class="hello">¿A dónde vamos hoy?</p>
+  <div class="worlds">
+    <button class="world" data-w="cocina" style="background:#FFD9B8"><span class="ic">🍳</span><b>Recetas</b><span>Paso a paso, menú y freezer</span></button>
+    <button class="world" data-w="choclito" style="background:#C9F2D6"><span class="ic"><svg width="86" height="86" viewBox="0 0 100 100" aria-hidden="true"><use href="#drchoclin"/></svg></span><b>Mundo Choclito</b><span>Juegos para el peque</span></button>
+    <button class="world" data-w="mama" style="background:#FFE0EE"><span class="ic">🛒</span><b>Mundo Mamá</b><span>Compras, presupuesto, videos e info</span></button>
+    <button class="world" data-w="check" style="background:#D6E9FF"><span class="ic">🔍</span><b>¿Lo puede comer?</b><span>Foto de la etiqueta</span></button>
+  </div>
+</section>
+
+<section class="tab" id="hub"><p class="hello" id="hubT"></p><div class="worlds" id="hubG"></div></section>
+<style>
+.prices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px 12px}
+.prices label{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.prices input{font-size:16px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.bigsum{font-size:clamp(26px,7vw,40px);font-weight:900;line-height:1.1}
+.cheap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.cheap .bar2{grid-column:1/-1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}.cheap .bar2 i{display:block;height:100%;background:#1b8a5a}
+.cheap a{color:inherit;font-weight:800;cursor:pointer;text-decoration:underline;text-decoration-color:var(--tom)}
+</style>
+<section class="tab" id="presupuesto">
+  <div class="box">
+    <h2 class="s">💰 Hacé rendir la plata</h2>
+    <p style="margin:0 0 10px">Decime cuánto tenés para la semana y los precios que pagás. Te digo qué recetas rinden más y si te alcanza.</p>
+    <div class="row">
+      <label class="fld" style="flex:1;min-width:150px"><span>💵 Plata para la semana ($)</span><input id="bBud" type="number" inputmode="numeric" min="0" placeholder="Ej: 40000"></label>
+      <label class="fld" style="flex:1;min-width:150px"><span>👨‍👩‍👦 ¿Para cuántos?</span><select id="bPer"><option value="1">Solo el peque</option><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option></select></label>
+    </div>
+  </div>
+  <div class="box">
+    <h2 class="s">🏷️ Precios que pagás</h2>
+    <p style="margin:0 0 10px;color:var(--soft)">Completá los que sepas, con el precio de tu barrio. Se guardan en tu celular para la próxima. Las recetas se calculan cuando tienen sus precios cargados.</p>
+    <div class="prices" id="bPrices"></div>
+  </div>
+  <div class="box" id="bRes"></div>
+  <div class="box">
+    <h2 class="s">💡 Trucos para que rinda</h2>
+    <ul class="l">
+      <li><b>La base, lo natural:</b> arroz, papa, polenta, huevo, legumbres, fruta y verdura de estación. No necesitan productos especiales y son lo más barato.</li>
+      <li><b>Pan casero:</b> con 1 kg de premezcla salen 2 panes de molde. Suele salir mucho menos que comprar pan sin gluten hecho.</li>
+      <li><b>Comprá premezcla y fécula por kilo</b>, siempre con el sello oficial.</li>
+      <li><b>Cociná de más y freezá:</b> lo que sobra es la vianda o la cena de otro día.</li>
+      <li><b>Toda la familia come lo mismo:</b> si el plato es sin TACC para todos, cocinás una sola vez y no hay riesgo de mezclar.</li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="tab" id="recetas">
+  <div class="chips" id="fil"></div>
+  <div class="grid" id="rlist"></div>
+  <p class="note">Los valores nutricionales son aproximados, por porción, y sirven como guía.</p>
+</section>
+
+<style>
+#check .drop{display:block;border:3px dashed var(--line);border-radius:20px;padding:22px 14px;text-align:center;cursor:pointer;background:var(--tint)}
+#check .drop b{display:block;font-size:20px;font-weight:900}
+#check .drop input{position:absolute;opacity:0;width:1px;height:1px}
+#cPrev{max-width:100%;max-height:340px;border-radius:16px;display:none;margin:12px auto 0;cursor:zoom-in}
+.verd{border-radius:20px;padding:16px;margin-top:14px;font-size:17px}
+.verd h3{font-size:22px;font-weight:900;margin:0 0 6px}
+.v-ok{background:#d8f3e3;color:#0d5a32}.v-no{background:#ffd9cc;color:#8a2a0e}.v-dud{background:#ffe7a8;color:#5c3f00}
+.verd ul{margin:6px 0;padding-left:20px}
+.ocrtxt{white-space:pre-wrap;font-size:18px;line-height:1.5;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;max-height:320px;overflow:auto;color:var(--ink)}
+.barw{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}.barw i{display:block;height:100%;width:0;background:#1b8a5a;transition:width .3s}
+.howto{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.howto b{display:block;font-size:16px;margin-bottom:2px}
+#zoom{position:fixed;inset:0;background:#000;z-index:70;display:none;overflow:auto}
+#zoom.on{display:block}#zoom img{width:220%;max-width:none;display:block}
+#zoom button{position:fixed;top:12px;right:12px;z-index:71}
+</style>
+<section class="tab" id="check">
+  <div class="box">
+    <h2 class="s">🔍 ¿Lo puede comer?</h2>
+    <p style="margin:0 0 12px">Sacale una foto a la etiqueta (adelante y atrás) o escribí el nombre del producto. Choclín busca el sello y los ingredientes con gluten, y te ayuda a leer la letra chiquita.</p>
+    <label class="drop" for="cFile"><b>📷 Sacar foto de la etiqueta</b><span style="color:var(--soft)">o elegir una de la galería</span><input id="cFile" type="file" accept="image/*" capture="environment"></label>
+    <img id="cPrev" alt="Foto de la etiqueta. Tocá para agrandar">
+    <label class="fld"><span>✏️ Nombre del producto (opcional)</span><input id="cName" placeholder="Ej: helado de naranja marca…" autocomplete="off"></label>
+    <button class="btn" id="cGo" style="width:100%;font-size:18px">🔍 Revisar</button>
+    <div class="barw" id="cBarW" style="display:none"><i id="cBar"></i></div>
+    <p id="cStat" style="margin:8px 0 0;color:var(--soft);font-weight:700"></p>
+    <div id="cOut"></div>
+    <p class="note">Las fotos se revisan en tu celular y no se guardan. La primera vez que leés una foto tarda un poco más, porque se descarga el lector.</p>
+  </div>
+  <div class="box">
+    <h2 class="s">🏛️ La forma más segura: el listado oficial</h2>
+    <p style="margin:0 0 10px">ANMAT tiene la lista de todos los alimentos aprobados como libres de gluten. Buscá el producto por marca o nombre.</p>
+    <a class="wa" style="background:var(--teal)" href="https://listadoalg.anmat.gob.ar/Home" target="_blank" rel="noopener">Abrir el listado oficial de ANMAT</a>
+    <p class="note">listadoalg.anmat.gob.ar</p>
+  </div>
+  <div class="box">
+    <h2 class="s">⏱️ Cómo leer una etiqueta en 10 segundos</h2>
+    <div class="howto">
+      <div><b>🔎 1. Buscá el sello</b>Círculo con espigas tachadas. Dice "SIN GLUTEN" (nuevo) o "SIN TACC" (viejo). Los dos valen.</div>
+      <div><b>📋 2. Mirá "Contiene"</b>Si dice trigo, avena, cebada, centeno, malta o gluten: no es apto.</div>
+      <div><b>⚠️ 3. Ojo con "Puede contener"</b>"Puede contener trazas de gluten/trigo" o "se elabora en planta que procesa trigo": no es apto.</div>
+      <div><b>✋ 4. ¿No se lee o no hay sello?</b>Ante la duda, no. Mejor un snack seguro de su cajita.</div>
+    </div>
+  </div>
+</section>
+<div id="zoom" role="dialog" aria-label="Foto ampliada"><button class="sbtn" id="zClose">✕ Cerrar</button><img id="zImg" alt="Etiqueta ampliada"></div>
+
+<style>
+#peque{background:light-dark(#EAF7FF,#0f2c38);margin:0 -16px;padding:20px 16px 48px;border-radius:0 0 24px 24px}
+.kh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.kh h2{font-size:clamp(26px,6vw,36px);font-weight:900}
+.kh p{margin:2px 0 0;font-weight:700;color:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{border:0;border-radius:24px;padding:16px 12px;min-height:150px;font-size:19px;font-weight:900;color:#14262d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.tile .em{font-size:48px;line-height:1}
+.tile .got{font-size:13px;background:#fff;border-radius:99px;padding:2px 10px}
+.shelf{background:var(--card);border-radius:20px;padding:14px;margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.med{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:var(--line);filter:grayscale(1);opacity:.45}
+.med.on{background:#FFC93C;filter:none;opacity:1;box-shadow:0 0 0 4px #fff,0 0 0 6px #FFC93C}
+.stage{background:var(--card);border-radius:24px;padding:16px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.say{font-size:clamp(20px,5vw,26px);font-weight:800;line-height:1.35;margin:12px 0;min-height:3.5em}
+.big{border:0;border-radius:20px;padding:16px 20px;min-height:64px;font-size:21px;font-weight:900;color:#14262d}
+.yes{background:#7ed99b}.no{background:#ffb199}.go{background:#FFC93C}.ghost{background:var(--tint);color:var(--ink)}
+.food{font-size:96px;line-height:1.1;margin:8px 0}
+.prog{display:flex;gap:5px;justify-content:center;margin:6px 0}
+.prog i{width:12px;height:12px;border-radius:50%;background:var(--line)}.prog i.on{background:#1b8a5a}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.pkg{border:3px solid transparent;border-radius:16px;padding:10px 4px 8px;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-weight:900;font-size:15px;color:#14262d}
+.pkg.found{border-color:#1b8a5a;box-shadow:0 0 0 3px #7ed99b}
+.pkg.miss{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opts .big{text-align:left;font-size:19px;background:var(--tint);color:var(--ink)}
+.opts .big.right{background:#7ed99b;color:#14262d}.opts .big.wrong{background:#ffd9cc;color:#14262d}
+.opts .big.hint{animation:blink 1s ease-in-out infinite;box-shadow:0 0 0 4px #FFC93C}
+@keyframes blink{50%{background:#FFE9A8;box-shadow:0 0 0 8px #FFC93C,0 0 24px #FFC93C}}
+.opts .big.glow{animation:glow 1.2s ease-out 1;box-shadow:0 0 0 4px #1b8a5a,0 0 30px #7ed99b}
+@keyframes glow{0%{transform:scale(1)}30%{transform:scale(1.05)}100%{transform:scale(1)}}
+.fx{position:fixed;z-index:80;pointer-events:none;font-weight:900;transform:translate(-50%,-50%);animation:fx .9s ease-out forwards}
+@keyframes fx{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.3);opacity:0}}
+.sbtn{border:0;background:#0F4C5C;color:#fff;border-radius:99px;min-height:48px;padding:8px 16px;font-weight:900;font-size:17px}
+.momnote{font-size:14px;color:var(--soft);margin-top:14px;text-align:left}
+</style>
+<section class="tab" id="peque">
+  <div class="kh"><svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><use href="#drchoclin"/></svg><div><h2>¡Hola! Soy el Dr. Choclín</h2><p>Juguemos y aprendamos sobre tu pancita</p></div></div>
+  <div id="kidStage"></div>
+  <p class="momnote"><b>Para mamá y papá:</b> lo ideal es hacer las actividades juntos, de a una por día. Tocá el parlante para que Choclín le hable. Si lo ves muy angustiado con su diagnóstico, contalo en la próxima consulta: el pediatra puede orientarte.</p>
+  <p class="momnote" id="feelNote"></p>
+</section>
+
+<style>
+.fzh{background:var(--teal);color:#fff;border:0}
+.fzh h2{color:#fff}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin-top:12px}
+.rules div{background:rgba(255,255,255,.12);border-radius:14px;padding:12px}
+.rules b{display:block;font-size:16px}
+.days{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.days .chip{flex:none;min-width:56px}
+.ml{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.ml:last-child{border:0}
+.ml>b{font-size:14px;color:var(--soft);padding-top:2px}
+.ml a{color:inherit;font-weight:800;text-decoration:underline;text-decoration-color:var(--tom);text-underline-offset:3px;cursor:pointer}
+.fzt{font-size:12px;font-weight:900;background:#d6eef7;color:#0b4a5e;padding:2px 8px;border-radius:99px;margin-left:6px;white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:13px;color:var(--soft)}
+.fzbox{background:#e6f4fa;color:#0b3a46;border-radius:14px;padding:14px;margin-top:16px}
+.fzbox b{display:block;margin-bottom:4px}
+.fzbox p{margin:4px 0}
+</style>
+<section class="tab" id="freezer">
+  <div class="box fzh">
+    <h2 class="s">❄️ Cociná 1 día, comé toda la semana</h2>
+    <p style="margin:0">Una sesión de unas 3 horas el domingo deja listos desayunos, almuerzos, meriendas, snacks y cenas. Y el freezer Sin TACC te salva los días que no llegás.</p>
+    <div class="rules">
+      <div><b>🧊 Enfriá rápido</b>Máximo 1 hora a temperatura ambiente y al freezer. El arroz, siempre enseguida.</div>
+      <div><b>🥡 Porciones de a una</b>Bolsitas o táper de su tamaño. Sacás solo lo que va a comer.</div>
+      <div><b>🏷️ Etiquetá todo</b>Nombre, fecha y "SIN TACC" con fibra indeleble.</div>
+      <div><b>📦 Su propio sector</b>Una caja o estante solo para lo suyo, lejos de las milanesas o tartas comunes. Bolsas nuevas, nunca reusadas.</div>
+      <div><b>🌙 Descongelá en heladera</b>La noche anterior, nunca sobre la mesada. Muchas cosas van directo del freezer al horno.</div>
+      <div><b>🚫 No recongeles</b>Lo que se descongeló se come en 24 h. Recalentá hasta que esté bien caliente por dentro.</div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2 class="s">📅 Menú de la semana</h2>
+    <div class="days" id="days"></div>
+    <div id="menu"></div>
+    <p class="note">Tocá un plato subrayado para ver la receta. <span class="fzt">FREEZER</span> = lo sacás del freezer ya hecho.</p>
+    <button class="btn" id="weekShop" style="width:100%;margin-top:10px">🛒 Cargar las compras de toda la semana</button>
+  </div>
+
+  <div class="box">
+    <h2 class="s">👩‍🍳 Sesión de cocina del domingo (≈ 3 h)</h2>
+    <p style="margin:0 0 8px;color:var(--soft)">El orden está pensado para usar el horno y las hornallas al mismo tiempo. Tildá a medida que avanzás.</p>
+    <div id="sess"></div>
+  </div>
+
+  <div class="box">
+    <h2 class="s">⏳ Cuánto dura cada cosa en el freezer</h2>
+    <div class="scroll"><table class="tbl stack"><thead><tr><th>Preparación</th><th>Cómo se guarda</th><th>Dura</th><th>Cómo se usa</th></tr></thead><tbody id="fzt"></tbody></table></div>
+  </div>
+</section>
+
+<style>
+.vf{display:grid;gap:4px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.vcard h3{font-size:18px;font-weight:900;margin:4px 0}
+.vcard a.ver{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 14px}
+.badge{display:inline-block;font-size:12px;font-weight:900;padding:3px 10px;border-radius:99px}
+.b-ok{background:#d8f3e3;color:#0d5a32}.b-warn{background:#ffe7a8;color:#6b4a00}.b-bad{background:#ffd9cc;color:#8a2a0e}.b-no{background:var(--tint);color:var(--soft)}
+.rev{border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--tint)}
+.rev ul{margin:6px 0;padding-left:20px}.rev li{margin:4px 0}
+.rev .t{font-weight:900;margin:8px 0 2px}
+</style>
+<section class="tab" id="videos">
+  <div class="box">
+    <h2 class="s">🎬 Guardá recetas de videos</h2>
+    <p style="margin:0 0 6px">¿Viste una receta "sin TACC" en Instagram, Facebook o YouTube? Guardala acá. Escribí o pegá sus ingredientes y Choclín los revisa para ver si hay algo con gluten o algo que necesite el sello sin gluten.</p>
+    <form class="vf" id="vForm">
+      <label class="fld"><span>🔗 Link del video</span><input id="vUrl" type="url" inputmode="url" placeholder="https://www.instagram.com/…" autocomplete="off"></label>
+      <label class="fld"><span>✏️ Nombre de la receta</span><input id="vNom" placeholder="Ej: Pan de queso de 3 ingredientes" autocomplete="off"></label>
+      <label class="fld"><span>📝 Ingredientes (uno por renglón)</span><textarea id="vIng" placeholder="Copialos de la descripción del video o anotalos mientras lo mirás.&#10;Ej:&#10;2 tazas de harina&#10;1 huevo&#10;1 cdita de polvo de hornear"></textarea></label>
+      <div class="row"><button type="button" class="btn alt" id="vCheck">🌽 Que Choclín lo revise</button><button class="btn">💾 Guardar video</button></div>
+      <div id="vRev"></div>
+    </form>
+    <p class="note">Choclín no puede ver el video: revisa solo los ingredientes que escribís. Fijate también en el video que no usen tablas, fuentes o utensilios con harina común.</p>
+  </div>
+  <div id="vList"></div>
+</section>
+
+<style>
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:44px;font-weight:800;background:var(--teal);color:#fff}
+.btn.alt{background:var(--tint);color:var(--ink)}
+.btn.red{background:var(--tom)}
+.add{display:flex;gap:8px;margin-top:12px}
+.add input{flex:1;font-size:16px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.cat h3{font-size:17px;font-weight:900;margin:18px 0 6px}
+.it{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.it input{width:24px;height:24px;accent-color:#1b8a5a;flex:none}
+.it label{flex:1;cursor:pointer}
+.it.done label{text-decoration:line-through;color:var(--soft)}
+.it small{display:block;color:var(--soft);font-size:13px}
+.st{font-size:12px;font-weight:900;background:var(--sun);color:#14262d;padding:2px 8px;border-radius:99px;margin-left:6px;white-space:nowrap}
+.x{border:0;background:transparent;color:var(--soft);font-size:22px;width:44px;height:44px;flex:none}
+.empty{text-align:center;color:var(--soft);padding:24px 8px}
+#copyTxt{width:100%;min-height:140px;margin-top:10px;border-radius:12px;padding:10px;font:14px/1.4 Nunito,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);display:none}
+</style>
+<section class="tab" id="compras">
+  <div class="box">
+    <h2 style="font-size:24px;font-weight:900">🛒 Tu lista de compras</h2>
+    <p style="margin:6px 0 12px;color:var(--soft)">Sumá ingredientes desde cada receta o cargá la canasta básica. Lo que tiene la etiqueta <span class="st">CON SELLO</span> compralo solo si el envase trae el sello oficial "SIN GLUTEN" (o "SIN TACC" en envases más viejos).</p>
+    <div class="row">
+      <button class="btn" id="base">🧺 Canasta básica</button>
+      <button class="btn alt" id="copy">📋 Copiar para WhatsApp</button>
+      <button class="btn alt" id="clrDone">✅ Sacar lo comprado</button>
+      <button class="btn red" id="clrAll">🗑️ Vaciar todo</button>
+    </div>
+    <form class="add" id="addF"><input id="addI" placeholder="Agregar algo a mano…" autocomplete="off"><button class="btn">➕</button></form>
+    <textarea id="copyTxt" readonly aria-label="Lista para copiar"></textarea>
+  </div>
+  <div id="list"></div>
+</section>
+
+<style>
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:620px){.hero2{grid-template-columns:minmax(0,1fr)}}
+.plate{aspect-ratio:1;max-width:300px;width:100%;margin:auto;border-radius:50%;background:conic-gradient(#5cb85c 0 50%,#E4572E 50% 75%,#FFC93C 75% 100%);border:12px solid var(--line);position:relative}
+.plate span{position:absolute;font-weight:900;color:#fff;font-size:15px;text-align:center;line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.lg{display:grid;gap:8px}
+.lg div{display:flex;gap:10px;align-items:flex-start}
+.dot{width:18px;height:18px;border-radius:50%;flex:none;margin-top:3px}
+.need{display:grid;gap:10px}
+.nd{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center}
+.nd b{font-size:15px}
+.nd .v{font-size:22px;font-weight:900;color:light-dark(#0F4C5C,#7fc3d2)}
+.nd .v small{font-size:14px;color:var(--soft);font-weight:600;display:block;line-height:1.3}
+h2.s{font-size:24px;font-weight:900;margin:8px 0 12px}
+ul.l{padding-left:20px;margin:6px 0}ul.l li{margin:6px 0}
+</style>
+<section class="tab" id="nutri">
+  <div class="box hero2">
+    <div class="plate" role="img" aria-label="Plato: mitad verduras y frutas, un cuarto proteínas, un cuarto cereales y tubérculos sin TACC">
+      <span style="left:56%;top:38%">Verduras<br>y frutas</span>
+      <span style="left:12%;top:58%">Proteínas</span>
+      <span style="left:14%;top:22%">Cereales<br>Sin TACC</span>
+    </div>
+    <div>
+      <h2 class="s">🍽️ El plato de cada comida</h2>
+      <div class="lg">
+        <div><i class="dot" style="background:#5cb85c"></i><span><b>Mitad: verduras y frutas.</b> De colores variados. Aportan fibra, vitaminas y ayudan a la panza.</span></div>
+        <div><i class="dot" style="background:#E4572E"></i><span><b>Un cuarto: proteínas.</b> Carne, pollo, pescado, huevo, legumbres. Fundamentales para crecer.</span></div>
+        <div><i class="dot" style="background:#FFC93C"></i><span><b>Un cuarto: energía Sin TACC.</b> Arroz, papa, batata, choclo, polenta, mandioca, quinoa.</span></div>
+      </div>
+      <p style="margin-top:10px">Para tomar: <b>agua</b>. Sumá 2 a 3 porciones de lácteos por día.</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2 class="s">📏 Lo que necesita por día un nene de 5 años</h2>
+    <div class="need" id="need"></div>
+    <p class="note">Valores de referencia aproximados para chicos de 4 a 8 años. Cada chico es distinto: el pediatra y la nutricionista ajustan según su peso, su crecimiento y sus análisis.</p>
+  </div>
+
+  <div class="box">
+    <h2 class="s">👀 Los nutrientes a vigilar</h2>
+    <div class="grid" id="watch"></div>
+  </div>
+
+  <div class="box">
+    <h2 class="s">⚠️ Ojo con los productos "sin gluten" de góndola</h2>
+    <ul class="l">
+      <li>Muchas galletitas, budines y panes sin TACC traen <b>más azúcar, grasa y menos fibra</b> que la versión común.</li>
+      <li>La base de todos los días tiene que ser <b>comida real</b>: carne, huevo, verdura, fruta, arroz, papa, legumbres. Lo naturalmente sin gluten es lo más sano y lo más barato.</li>
+      <li>Dejá lo envasado para la merienda o un gusto, no para cada comida.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tab" id="seguro">
+  <div class="box" style="background:var(--teal);color:#fff;border:0">
+    <h2 class="s" style="color:#fff">🌾 TACC = Trigo, Avena, Cebada y Centeno</h2>
+    <p style="margin:0">Una miga alcanza para dañar el intestino de un celíaco, aunque no tenga síntomas en el momento. En Argentina, comprá solo productos con el <b>sello oficial</b> en el envase: un círculo con espigas tachadas que dice <b>"SIN GLUTEN"</b>. En envases más viejos todavía dice "SIN TACC": los dos valen y, ante la duda, consultá el listado oficial de alimentos libres de gluten de ANMAT.</p>
+  </div>
+  <div class="grid" id="safe"></div>
+  <p class="note">Esta app es una guía práctica de cocina. El diagnóstico, los controles y la dieta de tu hijo los indica su médico gastroenterólogo y su nutricionista.</p>
+</section>
+</main>
+
+<style>
+#sheet{position:fixed;inset:0;background:rgba(10,25,30,.55);display:none;z-index:50;overflow-y:auto;padding:16px 0}
+#sheet.on{display:block}
+.sh{background:var(--bg);max-width:720px;margin:0 auto;border-radius:22px;overflow:hidden}
+.shh{background:var(--sun);color:#14262d;padding:18px 18px 16px;position:relative}
+.shh h2{font-size:clamp(26px,6vw,36px);font-weight:900;padding-right:48px}
+.shh p{margin:6px 0 0;font-weight:600}
+.cls{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:#14262d;color:#fff;font-size:22px}
+.shb{padding:18px}
+.nut{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.nut div{background:var(--tint);border-radius:14px;padding:10px 6px;text-align:center}
+.nut b{display:block;font-size:22px;font-weight:900}
+.nut span{font-size:13px;color:var(--soft)}
+.hl{font-size:14px;font-weight:700;color:light-dark(#0d5a32,#8fe0b3);margin:6px 0 16px}
+.shb h3{font-size:20px;font-weight:900;margin:18px 0 8px}
+.ing{list-style:none;padding:0;margin:0}
+.ing li{padding:9px 0;border-bottom:1px solid var(--line)}
+.ing b{font-weight:900}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;display:grid;place-items:center;font-size:18px}
+:root[data-theme=dark] ol.steps li::before{background:#1b6d80}
+.kidban{background:#FFE9A8;color:#14262d;border-radius:14px;padding:12px 14px;font-weight:900;font-size:17px;margin-bottom:14px}
+.tip{background:var(--tint);border-left:6px solid var(--tom);border-radius:12px;padding:12px 14px;margin-top:14px}
+.ok{background:#d8f3e3;color:#0d5a32;border-radius:12px;padding:12px;font-weight:800;margin-top:12px;display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#14262d;color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;z-index:60;display:none;max-width:90vw}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="kern" width="10" height="9" patternUnits="userSpaceOnUse"><rect width="10" height="9" fill="#F7B500"/><rect x="1" y="1" width="8" height="7" rx="3.5" fill="#FFD54A"/></pattern>
+<symbol id="choclin" viewBox="0 0 100 100">
+<path d="M22 58 Q8 52 10 34 Q26 46 34 60Z" fill="#0F4C5C"/>
+<ellipse cx="50" cy="44" rx="22" ry="34" fill="url(#kern)" stroke="#C98A00" stroke-width="2"/>
+<path d="M50 96 Q22 92 20 58 Q36 70 50 72 Q64 70 80 58 Q78 92 50 96Z" fill="#43A047"/>
+<path d="M50 96 Q40 80 34 62 Q46 72 50 72Z" fill="#2E7D32"/>
+<ellipse cx="42" cy="38" rx="7" ry="8" fill="#fff"/><ellipse cx="58" cy="38" rx="7" ry="8" fill="#fff"/>
+<circle cx="43" cy="40" r="3.6" fill="#14262d"/><circle cx="57" cy="40" r="3.6" fill="#14262d"/>
+<circle cx="44.2" cy="38.6" r="1.2" fill="#fff"/><circle cx="58.2" cy="38.6" r="1.2" fill="#fff"/>
+<circle cx="35" cy="50" r="4" fill="#FF8A80" opacity=".8"/><circle cx="65" cy="50" r="4" fill="#FF8A80" opacity=".8"/>
+<path d="M42 52 Q50 60 58 52" fill="none" stroke="#14262d" stroke-width="3" stroke-linecap="round"/>
+<path d="M70 62 l12 -4 v10 q0 9 -12 13 q-12 -4 -12 -13 v-10z" fill="#E4572E" stroke="#fff" stroke-width="2"/>
+<path d="M65 70 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="drchoclin" viewBox="0 0 100 100">
+<path d="M18 100 Q20 70 50 68 Q80 70 82 100Z" fill="#fff" stroke="#9fb3ba" stroke-width="2"/>
+<path d="M50 70 L42 100 M50 70 L58 100" stroke="#9fb3ba" stroke-width="2"/>
+<ellipse cx="50" cy="40" rx="21" ry="31" fill="url(#kern)" stroke="#C98A00" stroke-width="2"/>
+<circle cx="50" cy="16" r="7" fill="#cfe3ea" stroke="#7a99a3" stroke-width="2"/><circle cx="50" cy="16" r="3" fill="#fff"/>
+<path d="M31 14 Q50 4 69 14" fill="none" stroke="#7a99a3" stroke-width="2.5"/>
+<ellipse cx="42" cy="36" rx="7" ry="8" fill="#fff"/><ellipse cx="58" cy="36" rx="7" ry="8" fill="#fff"/>
+<circle cx="43" cy="38" r="3.6" fill="#14262d"/><circle cx="57" cy="38" r="3.6" fill="#14262d"/>
+<circle cx="44.2" cy="36.6" r="1.2" fill="#fff"/><circle cx="58.2" cy="36.6" r="1.2" fill="#fff"/>
+<circle cx="35" cy="47" r="4" fill="#FF8A80" opacity=".8"/><circle cx="65" cy="47" r="4" fill="#FF8A80" opacity=".8"/>
+<path d="M42 49 Q50 57 58 49" fill="none" stroke="#14262d" stroke-width="3" stroke-linecap="round"/>
+<path d="M36 70 Q34 86 46 88 Q54 89 56 80" fill="none" stroke="#455a64" stroke-width="3"/>
+<circle cx="57" cy="79" r="4.5" fill="#90a4ae" stroke="#455a64" stroke-width="2"/>
+<rect x="64" y="76" width="10" height="12" rx="2" fill="#E4572E"/><path d="M69 79v6M66 82h6" stroke="#fff" stroke-width="2"/>
+</symbol></defs></svg>
+
+<style>
+#fab{position:fixed;right:14px;bottom:14px;z-index:40;border:0;background:var(--teal);color:#fff;border-radius:99px;padding:6px 18px 6px 6px;display:flex;align-items:center;gap:6px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.25);min-height:56px}
+#fab svg{background:#fff;border-radius:50%}
+main{padding-bottom:70px}
+#help{position:fixed;inset:0;background:rgba(10,25,30,.55);display:none;z-index:55}
+#help.on{display:flex;align-items:flex-end;justify-content:center}
+.hp{background:var(--bg);width:100%;max-width:560px;height:min(88vh,760px);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:620px){#help.on{align-items:center}.hp{border-radius:22px}}
+.hph{background:var(--sun);color:#14262d;padding:12px 14px;display:flex;align-items:center;gap:10px;position:relative}
+.hph h2{font-size:22px;font-weight:900}.hph p{margin:0;font-size:14px;font-weight:600}
+.hph .cls{position:static;margin-left:auto;flex:none}
+.htabs{display:flex;border-bottom:1px solid var(--line)}
+.htabs button{flex:1;border:0;background:transparent;color:var(--soft);font-weight:900;padding:12px;min-height:48px;border-bottom:3px solid transparent}
+.htabs button.on{color:var(--ink);border-color:var(--tom)}
+.hb{flex:1;overflow-y:auto;padding:14px;display:none}.hb.on{display:block}
+.msg{max-width:88%;padding:10px 14px;border-radius:18px;margin:6px 0;white-space:pre-wrap;line-height:1.45}
+.msg.bot{background:var(--tint);border-bottom-left-radius:6px}
+.msg.me{background:var(--teal);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+.msg .lk{display:inline-block;margin:6px 6px 0 0;border:0;background:var(--sun);color:#14262d;font-weight:800;border-radius:99px;padding:6px 12px;min-height:36px}
+.msg small{display:block;margin-top:6px;font-size:12px;color:var(--soft)}
+.qs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.qs button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px;min-height:40px}
+.hin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.hin input{flex:1;font-size:16px;padding:10px 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.fld{display:block;margin:10px 0}
+.fld span{display:block;font-weight:800;margin-bottom:4px}
+.fld textarea,.fld input,.fld select{width:100%;font-size:16px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.fld textarea{min-height:120px}
+.wa{display:block;text-align:center;text-decoration:none;background:#1b8a5a;color:#fff;font-weight:900;border-radius:14px;padding:14px;margin-top:10px}
+</style>
+<button id="fab" aria-label="Abrir ayudante Choclín"><svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><use href="#choclin"/></svg>¿Te ayudo?</button>
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="hT">
+  <div class="hp">
+    <div class="hph"><svg width="52" height="52" viewBox="0 0 100 100" aria-hidden="true"><use href="#choclin"/></svg><div><h2 id="hT">Choclín</h2><p>Tu ayudante Sin TACC</p></div><button class="cls" id="hClose" aria-label="Cerrar">✕</button></div>
+    <div class="htabs"><button class="on" data-h="chat">💬 Preguntar</button><button data-h="buzon">📬 Buzón de ideas</button></div>
+    <div class="hb on" id="h-chat"><div id="msgs"></div><div class="qs" id="qs"></div></div>
+    <div class="hb" id="h-buzon">
+      <p style="margin-top:0"><b>Esta app está creciendo y la mejoramos con vos.</b> Contanos qué falta, qué no se entiende, qué receta querés o si encontraste un error. Lo leemos todo.</p>
+      <label class="fld"><span>¿Qué querés contarnos?</span><select id="bTipo"><option>Una idea o mejora</option><option>Quiero una receta de…</option><option>Encontré un error</option><option>Algo no se entiende</option><option>Otra cosa</option></select></label>
+      <label class="fld"><span>Tu mensaje</span><textarea id="bMsg" placeholder="Ej: Estaría bueno tener recetas de viandas para el colegio…"></textarea></label>
+      <label class="fld"><span>Tu nombre (opcional)</span><input id="bNom" autocomplete="name"></label>
+      <a class="wa" id="bWa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <button class="btn alt" id="bCopy" style="width:100%;margin-top:8px">Copiar mensaje</button>
+      <p class="note">Si un dato de la app te parece incorrecto, avisanos: la información sobre celiaquía tiene que ser exacta.</p>
+    </div>
+    <form class="hin" id="hForm"><input id="hIn" placeholder="Escribí tu pregunta…" autocomplete="off" aria-label="Tu pregunta"><button class="btn">Enviar</button></form>
+  </div>
+</div>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sh" id="shIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const S='CON SELLO';
+// [cantidad, ingrediente, categoría, necesita sello sin gluten]
+const R=[
+{id:'chipa',n:'Chipá de queso',lv:'Fácil',t:'30 min',p:'5 porciones (20 chipás)',d:'Naturalmente sin harina de trigo. Ideal para merienda y para llevar al jardín.',
+nu:[280,9,26,15],hl:'Rico en calcio por el queso (~250 mg por porción).',
+i:[['250 g','almidón de mandioca','Almacén',1],['150 g','queso duro rallado','Lácteos',1],['100 g','queso cremoso','Lácteos',1],['1','huevo','Carnes y huevos'],['50 g','manteca','Lácteos'],['60 ml','leche','Lácteos'],['1 pizca','sal fina','Almacén']],
+s:['Prendé el horno a 200 °C y aceitá una placa.','En un bol mezclá el almidón de mandioca, la sal y los dos quesos (el cremoso cortado en cubitos chiquitos).','Sumá la manteca blanda y el huevo. Uní con la mano.','Agregá la leche de a poco hasta tener una masa suave que no se pegue en los dedos. Si se pega, un poquito más de almidón.','Armá bolitas del tamaño de una nuez y ponelas en la placa separadas.','Horneá 15 a 20 minutos, hasta que estén doraditas abajo.'],
+tip:'Freezá las bolitas crudas en una bolsa. Las horneás directo del freezer, 5 minutos más.'},
+{id:'panq',n:'Panqueques de banana',lv:'Fácil',t:'15 min',p:'2 porciones',d:'Desayuno de 3 ingredientes, sin azúcar agregada.',
+nu:[190,7,28,6],hl:'Aporta potasio y proteína del huevo.',
+i:[['2','bananas bien maduras','Verdulería'],['2','huevos','Carnes y huevos'],['2 cdas','almidón de maíz','Almacén',1],['1 pizca','canela','Almacén',1],['unas gotas','aceite','Almacén']],
+s:['Pisá las bananas con un tenedor hasta que quede un puré.','Agregá los huevos, el almidón y la canela. Batí bien.','Calentá una sartén antiadherente a fuego medio con unas gotas de aceite.','Poné una cucharada de mezcla por panqueque. Cociná 2 minutos.','Cuando se vean burbujitas, dalos vuelta y cociná 1 minuto más.','Serví con fruta picada o un hilo de miel (la miel, solo para mayores de 1 año).'],
+tip:'Usá una sartén solo para la cocina Sin TACC, o lavala muy bien antes.'},
+{id:'arroz',n:'Arroz cremoso con pollo',lv:'Fácil',t:'30 min',p:'4 porciones',d:'Plato completo en una sola olla, con verduras escondidas.',
+nu:[330,22,45,7],hl:'Plato completo: proteína, energía y verduras.',
+i:[['1 taza','arroz','Almacén'],['300 g','pechuga de pollo','Carnes y huevos'],['1','zanahoria','Verdulería'],['1/2','cebolla','Verdulería'],['1 taza','arvejas congeladas','Almacén',1],['1 cda','aceite','Almacén'],['2 cdas','queso crema','Lácteos',1],['3 tazas','agua','—'],['a gusto','sal','Almacén']],
+s:['Cortá el pollo en cubitos y picá la cebolla y la zanahoria bien chiquito.','En una olla con el aceite rehogá la cebolla y la zanahoria 5 minutos.','Sumá el pollo y cociná hasta que esté blanco por fuera.','Agregá el arroz, mezclá 1 minuto, y sumá el agua caliente con sal.','Cociná tapado a fuego bajo 15 minutos. Agregá las arvejas los últimos 5.','Apagá y mezclá con el queso crema para que quede cremoso.'],
+tip:'No uses caldo en cubo común: muchos tienen gluten. Solo con sello sin gluten.'},
+{id:'tort',n:'Tortilla de papa al horno',lv:'Fácil',t:'45 min',p:'4 porciones',d:'Sin freír, más liviana y se come fría o caliente.',
+nu:[260,12,25,12],hl:'Buena fuente de proteína y energía.',
+i:[['4','papas medianas','Verdulería'],['4','huevos','Carnes y huevos'],['1','cebolla','Verdulería'],['50 g','queso rallado','Lácteos',1],['2 cdas','aceite','Almacén'],['a gusto','sal','Almacén']],
+s:['Prendé el horno a 200 °C.','Pelá las papas y cortalas en rodajas finitas. Cortá la cebolla en tiritas.','Mezclá papas y cebolla con el aceite y la sal en una fuente. Horneá 25 minutos.','Batí los huevos con el queso rallado.','Volcá los huevos sobre las papas calientes y mezclá suave.','Horneá 12 a 15 minutos más, hasta que el centro esté firme.'],
+tip:'Cortala en cuadraditos: es un gran almuerzo para la vianda.'},
+{id:'mila',n:'Milanesas de pollo al horno',lv:'Práctica',t:'30 min',p:'4 porciones',d:'Las milanesas de siempre, seguras. Se preparan de a muchas y se freezan.',
+nu:[280,32,18,9],hl:'Mucha proteína para crecer.',
+i:[['500 g','pechuga en filetes','Carnes y huevos'],['2','huevos','Carnes y huevos'],['1 taza','pan rallado','Almacén',1],['1 diente','ajo','Verdulería'],['1 cda','perejil picado','Verdulería'],['a gusto','sal','Almacén'],['1 cda','aceite','Almacén']],
+s:['Prendé el horno a 200 °C y aceitá una placa.','Batí los huevos con el ajo, el perejil y la sal.','Pasá cada filete por el huevo y después por el pan rallado Sin TACC. Apretá bien con la mano.','Acomodalas en la placa sin que se toquen.','Horneá 10 minutos, dalas vuelta y 8 a 10 minutos más.','Serví con puré, ensalada o arroz.'],
+tip:'Sin pan rallado Sin TACC, triturá copos de maíz naturales (sin azúcar) con sello. Las milanesas compradas casi siempre llevan rebozador con trigo.'},
+{id:'pol',n:'Polenta con boloñesa',lv:'Práctica',t:'35 min',p:'4 porciones',d:'Un clásico que ya es sin gluten. Calentito y rendidor.',
+nu:[380,22,42,13],hl:'Aporta hierro de la carne (~3 mg por porción).',
+i:[['1 taza','polenta instantánea','Almacén',1],['4 tazas','agua o leche','Lácteos'],['300 g','carne picada','Carnes y huevos'],['1','cebolla','Verdulería'],['1','zanahoria','Verdulería'],['1 caja','puré de tomate','Almacén',1],['3 cdas','queso rallado','Lácteos',1],['a gusto','sal','Almacén']],
+s:['Picá la cebolla y rallá la zanahoria.','Rehogalas en una olla con un chorrito de aceite 5 minutos.','Sumá la carne y cociná, desarmándola, hasta que cambie de color.','Agregá el puré de tomate y la sal. Cociná tapado 15 minutos a fuego bajo.','En otra olla hervé el agua o leche con sal y echá la polenta en lluvia, revolviendo sin parar 3 a 5 minutos.','Serví la polenta con la salsa y el queso por arriba.'],
+tip:'Fijate el sello en la polenta y en el puré de tomate: ahí suele estar el riesgo escondido.'},
+{id:'burg',n:'Hamburguesas caseras con puré mixto',lv:'Práctica',t:'40 min',p:'4 porciones',d:'Hamburguesas sin rebozadores ni aditivos, con puré naranja de papa y calabaza.',
+nu:[400,27,30,18],hl:'Hierro y vitamina A (calabaza).',
+i:[['500 g','carne picada magra','Carnes y huevos'],['1','huevo','Carnes y huevos'],['1','zanahoria','Verdulería'],['3','papas','Verdulería'],['500 g','calabaza','Verdulería'],['1/2 taza','leche','Lácteos'],['1 cda','manteca','Lácteos'],['a gusto','sal','Almacén']],
+s:['Pelá y cortá papas y calabaza. Hervilas en agua con sal 20 minutos.','Mientras, mezclá la carne con el huevo, la zanahoria rallada y la sal.','Armá 8 hamburguesas finitas con las manos mojadas.','Cocinalas en sartén o plancha caliente 4 minutos de cada lado, hasta que no queden rosadas por dentro.','Escurrí las verduras, pisalas con la leche y la manteca.','Serví una hamburguesa con una porción de puré.'],
+tip:'Las hamburguesas de chicos tienen que estar bien cocidas por dentro.'},
+{id:'pizz',n:'Pizzetas de polenta',lv:'Práctica',t:'40 min',p:'4 porciones',d:'Pizza sin masa: base de polenta crocante. Les encanta armarlas.',
+nu:[300,13,35,11],hl:'Calcio de la mozzarella.',
+i:[['1 taza','polenta instantánea','Almacén',1],['3 tazas','agua','—'],['1/2 taza','salsa de tomate','Almacén',1],['200 g','mozzarella','Lácteos',1],['1 cdita','orégano','Almacén',1],['a gusto','sal','Almacén']],
+s:['Hervé el agua con sal y echá la polenta en lluvia. Revolvé 3 minutos hasta que espese.','Volcala en una placa aceitada y estirala de 1 cm de alto. Dejala enfriar 20 minutos.','Prendé el horno a 220 °C. Cortá círculos con un vaso.','Horneá los círculos 10 minutos para que se doren.','Poné salsa, mozzarella y orégano arriba de cada uno.','Gratiná 6 a 8 minutos y dejá entibiar antes de dárselas.'],
+tip:'Dejá que tu hijo ponga los ingredientes: come mejor lo que arma él.'},
+{id:'bud',n:'Budín de banana',lv:'Práctica',t:'55 min',p:'10 porciones',d:'Merienda casera, más sana que la de paquete.',
+nu:[200,3,30,8],hl:'Menos azúcar que un budín comprado.',
+i:[['2','bananas maduras','Verdulería'],['2','huevos','Carnes y huevos'],['80 ml','aceite','Almacén'],['100 g','azúcar','Almacén'],['200 g','premezcla','Almacén',1],['1 cdita','polvo de hornear','Almacén',1],['1 cdita','esencia de vainilla','Almacén',1]],
+s:['Prendé el horno a 180 °C y aceitá un molde de budín.','Pisá las bananas. Sumá los huevos, el azúcar, el aceite y la vainilla. Batí.','Agregá la premezcla y el polvo de hornear tamizados. Mezclá suave.','Volcá en el molde.','Horneá 40 minutos, hasta que un palillo salga seco.','Dejá enfriar antes de desmoldar.'],
+tip:'Cortalo en rodajas y freezalo: sacás una por día para la merienda del jardín.'},
+{id:'pan',n:'Pan de molde casero',lv:'Elaborada',t:'2 h',p:'12 rebanadas',d:'Pan para tostadas y sándwiches, mucho más barato que el comprado.',
+nu:[160,3,30,4],hl:'Por rebanada. Rinde para toda la semana.',
+i:[['500 g','premezcla','Almacén',1],['10 g','levadura seca','Almacén',1],['1 cdita','azúcar','Almacén'],['1 cdita','sal','Almacén'],['2','huevos','Carnes y huevos'],['40 ml','aceite','Almacén'],['400 ml','agua tibia','—']],
+s:['Mezclá el agua tibia con el azúcar y la levadura. Esperá 10 minutos a que haga espuma.','En un bol grande poné la premezcla y la sal. Hacé un hueco en el centro.','Sumá los huevos, el aceite y la levadura espumosa.','Batí con cuchara o batidora 5 minutos. Va a quedar una masa pegajosa, tipo puré espeso: es normal, no se amasa como el pan común.','Volcala en un molde de budín grande aceitado. Alisá con una espátula mojada.','Tapá y dejá leudar en un lugar tibio 40 a 60 minutos, hasta que llegue casi al borde.','Horneá a 200 °C unos 40 minutos, hasta que esté dorado y suene hueco al golpear abajo.','Desmoldá y dejá enfriar del todo sobre una rejilla antes de cortar.'],
+tip:'Cada marca de premezcla absorbe distinto: si el paquete indica otra cantidad de agua, seguí el paquete. Cortá todo y freezá en rebanadas.'},
+{id:'noq',n:'Ñoquis de papa',lv:'Elaborada',t:'1 h 15 min',p:'4 porciones',d:'Para el 29 o el domingo, con la familia entera.',
+nu:[330,7,70,2],hl:'Sin salsa. Con boloñesa sumás proteína y hierro.',
+i:[['1 kg','papas','Verdulería'],['1','huevo','Carnes y huevos'],['200 g','fécula de mandioca','Almacén',1],['a gusto','sal','Almacén'],['1 pizca','nuez moscada','Almacén',1]],
+s:['Hervé las papas con cáscara 25 a 30 minutos, hasta que estén tiernas.','Pelalas en caliente y pisalas muy bien, sin grumos. Dejá entibiar.','Sumá el huevo, la sal y la nuez moscada.','Agregá la fécula de a poco, mezclando, hasta que la masa no se pegue. No te pases: quedan duros.','Armá cilindros finitos sobre la mesada con fécula y cortá trocitos de 2 cm.','Hervilos en agua abundante con sal, en tandas. Cuando suben a la superficie, están listos.','Sacalos con espumadera y serví con la salsa que quieras.'],
+tip:'Usá agua limpia y ollas propias: nunca el agua donde se hirvieron fideos comunes.'},
+{id:'emp',n:'Empanadas de carne',lv:'Elaborada',t:'1 h 30 min',p:'4 porciones (12 empanadas)',d:'Con masa casera Sin TACC. Para que no se quede afuera nunca más.',
+nu:[520,28,50,22],hl:'Por 3 empanadas. Comida completa.',
+i:[['300 g','premezcla','Almacén',1],['1','huevo (masa)','Carnes y huevos'],['60 g','manteca','Lácteos'],['120 ml','agua tibia','—'],['400 g','carne picada','Carnes y huevos'],['1','cebolla','Verdulería'],['1','morrón','Verdulería'],['2','huevos duros','Carnes y huevos'],['1 cdita','pimentón dulce','Almacén',1],['a gusto','sal','Almacén']],
+s:['Masa: mezclá la premezcla con la sal, la manteca blanda y el huevo. Sumá el agua tibia de a poco hasta tener una masa lisa. Tapala y dejala descansar 20 minutos.','Relleno: rehogá cebolla y morrón picados. Sumá la carne, el pimentón y la sal. Cociná 10 minutos y dejá enfriar.','Agregá los huevos duros picados al relleno frío.','Estirá la masa entre dos hojas de film (así no se rompe) y cortá círculos de 10 cm.','Poné una cucharada de relleno, cerrá y repulgá o apretá con un tenedor.','Pintalas con huevo y horneá a 200 °C unos 20 minutos, hasta que estén doradas.'],
+tip:'La masa Sin TACC se rompe fácil: trabajala siempre entre dos films y con las manos un poco aceitadas.'},
+{id:'torta',n:'Torta de cumpleaños',lv:'Elaborada',t:'1 h 30 min',p:'10 porciones',d:'Bizcochuelo esponjoso con dulce de leche. Para que su cumple sea igual al de todos.',
+nu:[260,5,38,10],hl:'Una comida de fiesta, no de todos los días.',
+i:[['4','huevos','Carnes y huevos'],['120 g','azúcar','Almacén'],['120 g','premezcla','Almacén',1],['1 cdita','polvo de hornear','Almacén',1],['1 cdita','esencia de vainilla','Almacén',1],['400 g','dulce de leche','Lácteos',1],['200 ml','crema de leche','Lácteos',1],['a gusto','grana o confites','Almacén',1]],
+s:['Prendé el horno a 180 °C. Enmantecá un molde de 22 cm y espolvoreá con premezcla.','Batí los huevos con el azúcar 8 a 10 minutos, hasta que estén bien espumosos y blancos.','Sumá la vainilla. Agregá la premezcla y el polvo de hornear tamizados, en 3 veces, mezclando suave con espátula y movimientos envolventes.','Volcá en el molde y horneá 30 a 35 minutos sin abrir el horno los primeros 20.','Dejá enfriar del todo y cortalo en 2 o 3 discos.','Rellená con dulce de leche, cubrí con la crema batida y decorá.'],
+tip:'Para cumples de amiguitos: mandá una porción de esta torta. Así come lo mismo que todos, sin riesgo.'}
+];
+R.push(
+{id:'muf',n:'Muffins de verdura y queso',lv:'Fácil',t:'35 min',p:'6 porciones (12 muffins)',d:'Desayuno o merienda salada con verdura escondida. Van directo a la vianda.',
+nu:[170,11,8,10],hl:'Por 2 muffins. Proteína y calcio para arrancar el día.',
+i:[['4','huevos','Carnes y huevos'],['1','zucchini','Verdulería'],['1','zanahoria','Verdulería'],['100 g','queso cremoso','Lácteos',1],['3 cdas','queso rallado','Lácteos',1],['4 cdas','premezcla','Almacén',1],['a gusto','sal','Almacén']],
+s:['Prendé el horno a 180 °C y aceitá una placa para muffins (o usá pirotines).','Rallá el zucchini y la zanahoria. Apretalos con la mano para sacarles el agua.','Batí los huevos con la sal. Sumá las verduras, los dos quesos (el cremoso en cubitos) y la premezcla.','Llená los moldes hasta 3/4.','Horneá 20 a 25 minutos, hasta que estén inflados y dorados.','Dejá enfriar 10 minutos antes de desmoldar.'],
+tip:'Cambiá las verduras según lo que haya: choclo, espinaca, brócoli picado.'},
+{id:'nug',n:'Nuggets de pollo caseros',lv:'Práctica',t:'40 min',p:'4 porciones',d:'Los nuggets que les encantan, pero seguros y al horno.',
+nu:[260,30,14,9],hl:'Mucha proteína. Los comprados casi siempre tienen gluten.',
+i:[['500 g','pechuga de pollo','Carnes y huevos'],['1','huevo','Carnes y huevos'],['1/2 taza','pan rallado','Almacén',1],['2 cdas','queso rallado','Lácteos',1],['a gusto','sal','Almacén'],['1 cda','aceite','Almacén']],
+s:['Cortá el pollo en trozos y procesalo con el huevo y la sal hasta tener una pasta.','Mezclá en un plato el pan rallado con el queso rallado.','Con las manos mojadas, armá bolitas y aplastalas en forma de nugget.','Pasalos por la mezcla de pan rallado.','Acomodalos en una placa aceitada.','Horneá a 200 °C 15 a 18 minutos, dándolos vuelta a la mitad.'],
+tip:'Sin procesadora: picá el pollo bien chiquito con cuchillo, quedan igual de ricos.'},
+{id:'lent',n:'Medallones de lentejas',lv:'Práctica',t:'45 min',p:'4 porciones (8 medallones)',d:'Hierro y fibra en formato hamburguesa. Se comen con la mano.',
+nu:[250,15,30,7],hl:'Aporta hierro (~3 mg) y fibra. Sumá jugo de naranja o tomate para absorberlo mejor.',
+i:[['1 taza','lentejas','Almacén',1],['1','zanahoria','Verdulería'],['1/2','cebolla','Verdulería'],['1','huevo','Carnes y huevos'],['1/2 taza','queso rallado','Lácteos',1],['3 cdas','pan rallado','Almacén',1],['a gusto','sal','Almacén']],
+s:['Lavá bien las lentejas y revisalas: a veces vienen granos de trigo o cebada mezclados. Comprá con sello sin gluten.','Hervilas en agua 20 a 25 minutos hasta que estén tiernas. Escurrí bien.','Rehogá la cebolla picada y la zanahoria rallada 5 minutos.','Pisá las lentejas y mezclalas con las verduras, el huevo, el queso, el pan rallado y la sal.','Armá 8 medallones con las manos mojadas.','Horneá a 200 °C 20 minutos, dándolos vuelta a la mitad.'],
+tip:'Si la mezcla queda blanda, sumá una cucharada más de pan rallado Sin TACC.'},
+{id:'hel',n:'Palitos helados de yogur y fruta',lv:'Fácil',t:'10 min + 4 h de freezer',p:'6 palitos',d:'Snack fresco para el verano, sin colorantes.',
+nu:[90,4,15,2],hl:'Calcio del yogur y vitaminas de la fruta.',
+i:[['2 potes (380 g)','yogur natural','Lácteos',1],['1 taza','frutillas o banana','Verdulería'],['1 cda','miel','Almacén']],
+s:['Lavá y cortá la fruta.','Licuá el yogur con la fruta y la miel.','Llená moldes de helado (o vasitos de plástico).','Poné un palito a cada uno.','Freezá al menos 4 horas.','Para desmoldar, pasá el molde unos segundos bajo agua tibia.'],
+tip:'Muchos helados comprados no son aptos. Estos son 100 % seguros y más baratos.'}
+);
+// freezer: [cómo se guarda, dura, cómo se usa]
+const FZ={
+pan:['En rebanadas, en bolsa','3 meses','Tostadora propia, directo del freezer'],
+chipa:['Bolitas crudas en bolsa','3 meses','Horno 200 °C directo, 20 a 25 min'],
+panq:['Cocidos, con papel manteca entre uno y otro','2 meses','Sartén o tostadora propia 1 a 2 min'],
+muf:['Cocidos, de a uno en bolsa','2 meses','Heladera la noche anterior, o microondas 40 seg'],
+bud:['En rodajas','3 meses','30 min a temperatura ambiente, o tostado'],
+mila:['Crudas y rebozadas, separadas con nylon','3 meses','Horno directo, 5 min más que lo normal'],
+nug:['Crudos: primero en una placa, después en bolsa','3 meses','Horno 200 °C directo, 20 min'],
+burg:['Crudas, separadas con nylon','3 meses','Plancha directo, bien cocidas por dentro'],
+lent:['Cocidos o crudos, separados','3 meses','Horno 200 °C 15 min'],
+pol:['Solo la salsa boloñesa, en porciones','3 meses','Heladera la noche anterior y olla. La polenta se hace en el momento (5 min)'],
+noq:['Crudos: primero en una placa con fécula, después en bolsa','2 meses','Hervir directo del freezer, sin descongelar'],
+emp:['Crudas, en placa y después en bolsa','3 meses','Horno 200 °C directo, 25 a 30 min'],
+pizz:['Bases de polenta horneadas sin cubrir','2 meses','Poner salsa y queso y al horno directo'],
+arroz:['En porciones, freezado apenas se enfría','1 mes','Heladera y calentar con un chorrito de agua, bien caliente'],
+tort:['En porciones cocidas','1 mes','Heladera y horno. Mejor recién hecha'],
+torta:['El bizcochuelo solo, sin relleno, bien envuelto','2 meses','Descongelar en heladera y rellenar'],
+hel:['En los moldes','1 mes','Directo del freezer'],
+pure:['Puré de papa y calabaza en porciones','2 meses','Heladera y microondas, revolviendo']
+};
+R.push(
+{id:'fideos',n:'Fideos con tuco',lv:'Fácil',t:'25 min',p:'4 porciones',d:'El plato que todos los chicos aman, en versión segura.',
+nu:[350,9,70,5],hl:'Sumale queso rallado con sello para más calcio.',
+i:[['320 g','fideos Sin TACC (de arroz o maíz)','Almacén',1],['1 caja','puré de tomate','Almacén',1],['1','cebolla','Verdulería'],['1','zanahoria','Verdulería'],['1 cda','aceite','Almacén'],['1 cdita','azúcar','Almacén'],['1 cdita','orégano','Almacén',1],['a gusto','sal','Almacén'],['3 cdas','queso rallado','Lácteos',1]],
+s:['Tuco: picá la cebolla, rallá la zanahoria y rehogalas en una olla con el aceite 5 minutos.','Sumá el puré de tomate, la sal, el azúcar (le saca la acidez) y el orégano. Cociná tapado 15 minutos a fuego bajo.','Fideos: hervé agua abundante con sal en una olla limpia, nunca la de los fideos comunes.','Echá los fideos y revolvé los primeros 2 minutos: los Sin TACC se pegan más.','Probalos 2 minutos antes del tiempo del paquete: se pasan rápido.','Colalos con su colador propio, mezclalos enseguida con el tuco y serví con queso rallado.'],
+tip:'Hacé tuco de más y freezalo en porciones: los fideos se hacen en 10 minutos.'},
+{id:'pizza',n:'Pizza de molde casera',lv:'Práctica',t:'1 h 15 min',p:'4 porciones (1 pizza grande)',d:'¡Viernes de pizza en familia! Masa esponjosa y sin riesgo.',
+nu:[420,16,58,14],hl:'Calcio de la mozzarella. Sumale tomate o jamón con sello.',
+i:[['300 g','premezcla','Almacén',1],['10 g','levadura seca','Almacén',1],['1 cdita','azúcar','Almacén'],['1 cdita','sal','Almacén'],['2 cdas','aceite','Almacén'],['250 ml','agua tibia','—'],['1/2 taza','salsa de tomate','Almacén',1],['250 g','mozzarella','Lácteos',1],['1 cdita','orégano','Almacén',1]],
+s:['Mezclá el agua tibia con el azúcar y la levadura. Esperá 10 minutos a que haga espuma.','En un bol poné la premezcla y la sal. Sumá la levadura espumosa y el aceite.','Mezclá con cuchara hasta tener una masa blanda y pegajosa: es normal, no se amasa como la común.','Aceitá una pizzera y extendé la masa con las manos aceitadas o una espátula mojada.','Dejala leudar 30 minutos en un lugar tibio.','Precocinala en horno a 220 °C unos 12 a 15 minutos, hasta que la base esté firme.','Poné la salsa, la mozzarella y el orégano. Gratiná 8 a 10 minutos.','Dejala entibiar un poquito y cortala.'],
+tip:'Hacé varias prepizzas juntas y freezalas: en 15 minutos tenés pizza cualquier día.'},
+{id:'galle',n:'Galletitas de vainilla',lv:'Práctica',t:'50 min',p:'10 porciones (30 galletitas)',d:'Para cortar con formas y decorar juntos. Más ricas que las de paquete.',
+nu:[150,2,22,6],hl:'Por 3 galletitas. Merienda casera sin aditivos.',
+i:[['250 g','premezcla','Almacén',1],['100 g','manteca','Lácteos'],['100 g','azúcar','Almacén'],['1','huevo','Carnes y huevos'],['1 cdita','esencia de vainilla','Almacén',1],['1 cdita','polvo de hornear','Almacén',1],['1 pizca','sal','Almacén']],
+s:['Batí la manteca blanda con el azúcar hasta que quede cremosa.','Sumá el huevo y la vainilla. Mezclá.','Agregá la premezcla, el polvo de hornear y la sal. Uní sin amasar de más.','Envolvé la masa en film y llevala a la heladera 30 minutos.','Estirala entre 2 hojas de film, de 5 mm de alto, y cortá con cortantes. ¡Que el peque elija las formas!','Acomodalas en una placa enmantecada y horneá a 180 °C de 10 a 12 minutos, hasta que los bordes apenas se doren.','Dejalas enfriar en la placa: recién salidas están blandas y se rompen.'],
+tip:'Decorarlas con grana con sello sin gluten es la actividad favorita de los chicos.'}
+);
+Object.assign(FZ,{
+fideos:['Solo el tuco, en porciones','3 meses','Heladera la noche anterior y olla. Los fideos se hacen en el momento'],
+pizza:['Prepizzas precocidas, envueltas en film','3 meses','Salsa y queso arriba y al horno directo, 12 a 15 min'],
+galle:['Masa cruda en rollo, envuelta en film','3 meses','Descongelar en heladera, cortar y hornear']
+});
+const DIAS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const MOM=['☀️ Desayuno','🍽️ Almuerzo','🧃 Merienda','🍎 Snack','🌙 Cena'];
+// cada comida: [texto, id receta o '', 1 si sale del freezer]
+const MENU=[
+[['Leche + 2 tostadas de pan casero con queso','pan',1],['Milanesa de pollo + puré de calabaza','mila',1],['Yogur + 3 chipás','chipa',1],['Mandarina o banana','',0],['Polenta con boloñesa','pol',1]],
+[['Panqueques de banana + leche','panq',1],['Hamburguesa + arroz y tomate','burg',1],['Licuado de banana + rodaja de budín','bud',1],['Palito helado de yogur','hel',1],['Tortilla de papa (fresca)','tort',0]],
+[['Leche + muffin de verdura y queso','muf',1],['Medallones de lentejas + puré','lent',1],['Yogur con fruta + galletitas de arroz','',0],['Bastoncitos de zanahoria con queso','',0],['Ñoquis con boloñesa','noq',1]],
+[['Tostadas de pan casero con dulce de leche + leche','pan',1],['Nuggets + puré mixto','nug',1],['Leche + 3 chipás','chipa',1],['Manzana','',0],['Arroz cremoso con pollo (fresco)','arroz',0]],
+[['Panqueques de banana + fruta','panq',1],['Empanadas de carne + ensalada','emp',1],['Yogur + rodaja de budín','bud',1],['Palito helado de yogur','hel',1],['Pizza de molde casera','pizza',1]],
+[['Leche + muffin de verdura y queso','muf',1],['Milanesa de pollo + ensalada de tomate y choclo','mila',1],['Licuado + 3 chipás','chipa',1],['Uvas o frutillas','',0],['Hamburguesa + puré mixto','burg',1]],
+[['Desayuno en familia: panqueques de banana (frescos)','panq',0],['Fideos con tuco','fideos',0],['Rodaja de budín recién hecho + leche','bud',0],['Fruta','',0],['Nuggets + ensalada','nug',1]]
+];
+const SESS=[
+'Prendé el horno a 200 °C. Poné a hervir papas y calabaza para el puré, papas con cáscara para los ñoquis y, en otra olla, las lentejas.',
+'Prepará la boloñesa en doble cantidad (para 2 cenas) y dejala cocinando a fuego bajo.',
+'Masa de chipá: armá las bolitas. Freezá la mitad cruda y horneá el resto para estos días.',
+'Rebozá las milanesas y armá los nuggets. Separalos con nylon y al freezer, crudos.',
+'Armá las hamburguesas y al freezer, separadas con nylon.',
+'Muffins de verdura al horno (bajá a 180 °C). Mientras, pisá el puré y armá los ñoquis.',
+'Medallones de lentejas al horno (subí a 200 °C).',
+'Budín de banana al horno (180 °C). Mientras, cociná los panqueques de banana.',
+'Palitos helados: licuá y al freezer.',
+'Dejá enfriar todo (máximo 1 hora), porcioná, etiquetá con fecha y "SIN TACC" y guardá en su sector del freezer.',
+'Otro día, si te da el tiempo (1 a 2 h): pan de molde casero y empanadas crudas para freezar.'
+];
+const EXTRA=[['Leche','Lácteos'],['Yogur natural','Lácteos',1],['Cacao en polvo','Almacén',1],['Galletitas de arroz','Almacén',1],['Dulce de leche','Lácteos',1],['Frutas de estación (mandarina, banana, manzana, uvas)','Verdulería'],['Tomate, lechuga y choclo para ensaladas','Verdulería'],['Bolsas para freezer y fibra indeleble','Otros']];
+const BASE=[['Arroz','Almacén'],['Polenta','Almacén',1],['Premezcla','Almacén',1],['Fécula de mandioca','Almacén',1],['Legumbres secas (lentejas, garbanzos)','Almacén'],['Aceite','Almacén'],['Galletitas de arroz','Almacén',1],['Pan Sin TACC','Almacén',1],['Huevos (maple)','Carnes y huevos'],['Pollo','Carnes y huevos'],['Carne picada magra','Carnes y huevos'],['Pescado (merluza)','Carnes y huevos'],['Leche','Lácteos'],['Yogur','Lácteos',1],['Queso cremoso','Lácteos',1],['Bananas','Verdulería'],['Manzanas','Verdulería'],['Naranjas o mandarinas','Verdulería'],['Papas y batatas','Verdulería'],['Zanahoria, zapallo y calabaza','Verdulería'],['Tomate, lechuga, cebolla','Verdulería'],['Brócoli o acelga','Verdulería']];
+const CATS=['Verdulería','Carnes y huevos','Lácteos','Almacén','Otros'];
+const CATEM={'Verdulería':'🥕','Carnes y huevos':'🍗','Lácteos':'🥛','Almacén':'🥫','Otros':'📦'};
+const NEED=[['⚡ Energía','1.200 a 1.600 kcal','según cuánto se mueva'],['💪 Proteína','19 g mínimo','≈ 1 huevo + 1 milanesa chica + 2 vasos de leche'],['🦴 Calcio','1.000 mg','≈ 3 lácteos: leche, yogur, queso'],['🩸 Hierro','10 mg','carne roja, pollo, legumbres, huevo'],['🌿 Fibra','≈ 20 a 25 g','frutas, verduras, legumbres, arroz integral'],['💧 Agua','5 a 6 vasos','más en verano o si hace deporte']];
+const WATCH=[['🩸 Hierro','Por el daño intestinal, muchos celíacos absorben poco hierro. Sumá carne o legumbres y acompañalas con fruta cítrica (vitamina C ayuda a absorberlo).'],['🦴 Calcio y vitamina D','Para huesos fuertes. 3 lácteos por día y un ratito de sol. El pediatra puede pedir análisis.'],['🌿 Fibra','Al sacar el trigo baja la fibra. Frutas con cáscara, verduras, legumbres y quinoa la recuperan.'],['🥬 Vitaminas del grupo B y ácido fólico','Están en verduras de hoja, legumbres, huevo y carnes. Variedad es la clave.']];
+const SAFE=[['🍞 Su propio "kit"','Tostadora, tabla de picar, colador y frasco de dulce o manteca solo para él. Los frascos untados con cuchillo que tocó pan común ya no son seguros.'],['1️⃣ Primero lo Sin TACC','Cociná primero su comida y después la del resto. Lavá mesada y manos antes. La harina de trigo queda flotando en el aire y cae sobre todo.'],['🫕 Agua y aceite limpios','Nunca hervir en el agua de los fideos comunes ni freír en el aceite donde se frieron milanesas con pan rallado común.'],['🕵️ Gluten escondido','Caldos en cubo, salsas, aderezos, fiambres, salchichas, golosinas, helados, especias sueltas. Siempre buscá el sello oficial.'],['🚫 A granel, no','Los productos sueltos de dietética (harinas, semillas, frutos secos) se contaminan con las palas y el polvillo. Mejor envasado con sello.'],['🎨 Plastilina y masa de juego','La masa para modelar común lleva harina de trigo, y los chicos se llevan las manos a la boca. Buscá una sin TACC o hacela casera con fécula.'],['🎂 Jardín y cumpleaños','Avisá por escrito a la maestra. Mandale vianda y una caja de "emergencia" con snacks seguros para los festejos.'],['🍴 Comer afuera','Preguntá si tienen menú Sin TACC con cocina separada. "No tiene harina" no alcanza si se cocina en la misma plancha.']];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={list:[],lv:'Todas',tab:'home'};
+try{const s=JSON.parse(localStorage.getItem('sintacc')||'null');if(s&&Array.isArray(s.list))st.list=s.list}catch(e){}
+const save=()=>{try{localStorage.setItem('sintacc',JSON.stringify({list:st.list}))}catch(e){}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2200)};
+
+const WORLDS={
+cocina:{n:'Recetas',em:'🍳',subs:[['recetas','Recetario','📖','#FFD9B8','Todas paso a paso'],['freezer','Menú y freezer','📅','#D6E9FF','La semana resuelta']]},
+choclito:{n:'Mundo Choclito',em:'🌽',subs:[['peque','','🌽']]},
+mama:{n:'Mundo Mamá',em:'🛒',subs:[['compras','Lista de compras','🛒','#C9F2D6','Lo que hay que comprar'],['presupuesto','Presupuesto','💰','#FFE9A8','Hacé rendir la plata'],['videos','Mis videos','🎬','#FFE0EE','Recetas de redes'],['info','Información','📚','#E6DBFF','Nutrición y cocina segura']]},
+check:{n:'¿Lo puede comer?',em:'🔍',subs:[['check','','🔍']]}};
+const SEC={info:['nutri','seguro']};
+let curW='';
+function worldOf(t){for(const k in WORLDS)if(WORLDS[k].subs.some(s=>s[0]===t))return k;return ''}
+function renderNav(t){
+  const nav=$('wnav'),w=WORLDS[curW];
+  if(!w){nav.innerHTML='';$('hSub').style.display='';return}
+  $('hSub').style.display='none';
+  const n=st.list.filter(x=>!x.done).length,multi=w.subs.length>1;
+  nav.innerHTML=`<button class="homeb" id="goHome">🏠 Inicio</button>`+(multi&&t!=='hub'?`<button class="homeb" id="goHub" style="background:#fff;color:#14262d">${w.em} ${w.n}</button>`+w.subs.map(s=>`<button role="tab" data-t="${s[0]}" aria-selected="${s[0]===t}">${s[2]} ${s[1]}${s[0]==='compras'&&n?` <span id="cnt">(${n})</span>`:''}</button>`).join(''):`<span style="align-self:center;font-weight:900;font-size:19px;padding:0 6px 6px">${w.em} ${w.n}</span>`);
+  $('goHome').onclick=()=>tab('home');
+  if($('goHub'))$('goHub').onclick=()=>tab(curW);
+  nav.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+}
+function renderHub(k){
+  const w=WORLDS[k],n=st.list.filter(x=>!x.done).length;
+  $('hubT').textContent=`${w.em} ${w.n}: ¿qué necesitás?`;
+  $('hubG').innerHTML=w.subs.map(s=>`<button class="world" data-s="${s[0]}" style="background:${s[3]}"><span class="ic">${s[2]}</span><b>${s[1]}</b><span>${s[4]}${s[0]==='compras'&&n?` · ${n} para comprar`:''}</span></button>`).join('');
+  $('hubG').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>tab(b.dataset.s));
+}
+function tab(t){
+  let hubK='';
+  if(WORLDS[t]){if(WORLDS[t].subs.length>1)hubK=t;else t=WORLDS[t].subs[0][0]}
+  st.tab=hubK||t;curW=hubK||(t==='home'?'':worldOf(t));
+  const show=hubK?['hub']:(SEC[t]||[t]);
+  if(hubK)renderHub(hubK);
+  document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',show.includes(s.id)));
+  renderNav(hubK?'hub':t);
+  if(t==='compras')renderList();
+  if(t==='presupuesto')renderBudget();
+  try{$('fab').style.display=t==='peque'?'none':''}catch(e){}
+  if(t==='peque'&&!hubK){try{kidHome();speak(P.hi)}catch(e){}}else{try{hush();if(aRun)aRun.stop()}catch(e){}}
+  scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('#home .world').forEach(b=>b.onclick=()=>tab(b.dataset.w));
+$('hTitle').onclick=()=>tab('home');
+
+function renderRec(){
+  $('fil').innerHTML=['Todas','Fácil','Práctica','Elaborada'].map(l=>`<button class="chip${st.lv===l?' on':''}" data-l="${l}">${l==='Todas'?'🍽️ Todas':l==='Fácil'?'⚡ Fáciles':l==='Práctica'?'👍 Prácticas':'👩‍🍳 Elaboradas'}</button>`).join('');
+  $('fil').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.lv=b.dataset.l;renderRec()});
+  $('rlist').innerHTML=R.filter(r=>st.lv==='Todas'||r.lv===st.lv).map(r=>`<button class="rc" data-id="${r.id}"><div class="meta"><span class="tag lv-${r.lv}">${r.lv}</span><span class="tag">⏱ ${r.t}</span></div><span style="font-size:44px;line-height:1">${(window.__em||{})[r.id]||"🍽️"}</span><h3>${r.n}</h3><span class="d">${r.d}</span><span class="meta"><span>${r.nu[0]} kcal</span><span>· ${r.nu[1]} g proteína</span></span></button>`).join('');
+  $('rlist').querySelectorAll('.rc').forEach(b=>b.onclick=()=>openR(b.dataset.id));
+}
+function openR(id,kid){
+  const r=R.find(x=>x.id===id);
+  $('shIn').innerHTML=`<div class="shh"><button class="cls" id="cls" aria-label="Cerrar">✕</button><div class="meta" style="margin-bottom:8px"><span class="tag lv-${r.lv}">${r.lv}</span><span class="tag" style="background:#fff">${r.t}</span><span class="tag" style="background:#fff">${r.p}</span></div><h2 id="shT">${r.n}</h2><p>${r.d}</p></div>
+  <div class="shb">${kid?'<div class="kidban">💛 ¡Tu peque eligió esta receta! ¿Se la cocinás?</div>':''}<h3 style="margin-top:0">📊 Información nutricional (por porción, aprox.)</h3>
+  <div class="nut"><div><b>${r.nu[0]}</b><span>kcal</span></div><div><b>${r.nu[1]} g</b><span>proteína</span></div><div><b>${r.nu[2]} g</b><span>carbohidratos</span></div><div><b>${r.nu[3]} g</b><span>grasas</span></div></div>
+  <p class="hl">${r.hl}</p>
+  <h3>🧺 Ingredientes</h3><ul class="ing">${r.i.map(x=>`<li><b>${x[0]}</b> ${x[1]}${x[3]?`<span class="st">${S}</span>`:''}</li>`).join('')}</ul>
+  <button class="btn" id="addR" style="width:100%;margin-top:14px">🛒 Agregar ingredientes a la lista</button><div class="ok" id="okR">Listo, ya están en tu lista de compras.</div>
+  <h3>👣 Paso a paso</h3><ol class="steps">${r.s.map(x=>`<li><span>${x}</span></li>`).join('')}</ol>
+  <div class="tip"><b>💡 Consejo:</b> ${r.tip}</div>
+  ${FZ[r.id]?`<div class="fzbox"><b>❄️ Para el freezer</b><p>Cómo: ${FZ[r.id][0]}.</p><p>Dura: ${FZ[r.id][1]}.</p><p>Para comerlo: ${FZ[r.id][2]}.</p></div>`:''}</div>`;
+  $('sheet').classList.add('on');$('sheet').scrollTop=0;document.body.style.overflow='hidden';
+  $('cls').onclick=closeR;$('cls').focus();
+  $('addR').onclick=()=>{let n=0;r.i.forEach(x=>{if(x[2]==='—')return;if(addItem(`${x[1]} (${x[0]})`,x[2],x[3],r.n))n++});save();updCnt();$('okR').style.display='block';$('okR').textContent=n?`Listo: ${n} ingredientes sumados a tu lista.`:'Esos ingredientes ya estaban en tu lista.'};
+}
+function closeR(){$('sheet').classList.remove('on');document.body.style.overflow=''}
+$('sheet').onclick=e=>{if(e.target.id==='sheet')closeR()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeR()});
+
+function addItem(name,cat,tacc,from){
+  if(st.list.some(x=>x.name.toLowerCase()===name.toLowerCase()))return false;
+  st.list.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,cat:CATS.includes(cat)?cat:'Otros',tacc:!!tacc,from:from||'',done:false});return true;
+}
+function updCnt(){const n=st.list.filter(x=>!x.done).length;const c=$('cnt');if(c)c.textContent=n?`(${n})`:'';else if(curW==='mama')renderNav(st.tab)}
+function renderList(){
+  updCnt();
+  if(!st.list.length){$('list').innerHTML='<div class="box empty">Tu lista está vacía.<br>Abrí una receta y tocá "Agregar ingredientes", o cargá la canasta básica.</div>';return}
+  $('list').innerHTML=CATS.map(c=>{const it=st.list.filter(x=>x.cat===c);if(!it.length)return'';
+    return `<div class="box cat"><h3 style="margin-top:0">${CATEM[c]||''} ${c}</h3>${it.map(x=>`<div class="it${x.done?' done':''}"><input type="checkbox" id="c-${x.id}" data-id="${x.id}" ${x.done?'checked':''}><label for="c-${x.id}">${esc(x.name)}${x.tacc?`<span class="st">${S}</span>`:''}${x.from?`<small>Para: ${esc(x.from)}</small>`:''}</label><button class="x" data-del="${x.id}" aria-label="Quitar ${esc(x.name)}">×</button></div>`).join('')}</div>`}).join('');
+  $('list').querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{const x=st.list.find(y=>y.id===c.dataset.id);x.done=c.checked;save();renderList()});
+  $('list').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{st.list=st.list.filter(y=>y.id!==b.dataset.del);save();renderList()});
+}
+$('base').onclick=()=>{let n=0;BASE.forEach(b=>{if(addItem(b[0],b[1],b[2],'Canasta básica'))n++});save();renderList();toast(n?`Sumaste ${n} productos de la canasta básica`:'La canasta ya estaba cargada')};
+$('addF').onsubmit=e=>{e.preventDefault();const v=$('addI').value.trim();if(!v)return;addItem(v,'Otros',0,'');$('addI').value='';save();renderList()};
+$('clrDone').onclick=()=>{st.list=st.list.filter(x=>!x.done);save();renderList()};
+let armed=0;$('clrAll').onclick=()=>{if(!st.list.length)return;if(!armed){armed=1;$('clrAll').textContent='¿Seguro? Tocá otra vez';setTimeout(()=>{armed=0;$('clrAll').textContent='🗑️ Vaciar todo'},3000);return}armed=0;$('clrAll').textContent='🗑️ Vaciar todo';st.list=[];save();renderList()};
+$('copy').onclick=async()=>{
+  const txt='🛒 Lista de compras Sin TACC\n'+CATS.map(c=>{const it=st.list.filter(x=>x.cat===c&&!x.done);return it.length?`\n${c.toUpperCase()}\n`+it.map(x=>`☐ ${x.name}${x.tacc?' (con sello SIN GLUTEN)':''}`).join('\n'):''}).join('\n');
+  try{await navigator.clipboard.writeText(txt);toast('Lista copiada. Pegala en WhatsApp.')}catch(e){const t=$('copyTxt');t.value=txt;t.style.display='block';t.focus();t.select();toast('Seleccioná el texto y copialo')}
+};
+
+$('need').innerHTML=NEED.map(n=>`<div class="nd"><b>${n[0]}</b><div class="v">${n[1]}<small>${n[2]}</small></div></div>`).join('');
+$('watch').innerHTML=WATCH.map(w=>`<div class="rc" style="cursor:default"><h3>${w[0]}</h3><span class="d">${w[1]}</span></div>`).join('');
+$('safe').innerHTML=SAFE.map((s,i)=>`<div class="rc" style="cursor:default"><h3>${s[0]}</h3><span class="d">${s[1]}</span></div>`).join('');
+
+let day=(new Date().getDay()+6)%7, done=[];
+try{done=JSON.parse(localStorage.getItem('sintacc-sess')||'[]')}catch(e){}
+function renderMenu(){
+  $('days').innerHTML=DIAS.map((d,i)=>`<button class="chip${i===day?' on':''}" data-d="${i}">${d}</button>`).join('');
+  $('days').querySelectorAll('button').forEach(b=>b.onclick=()=>{day=+b.dataset.d;renderMenu()});
+  $('menu').innerHTML=MENU[day].map((m,i)=>`<div class="ml"><b>${MOM[i]}</b><span>${m[1]?`<a data-r="${m[1]}" role="button" tabindex="0">${m[0]}</a>`:m[0]}${m[2]?'<span class="fzt">FREEZER</span>':''}</span></div>`).join('');
+  $('menu').querySelectorAll('[data-r]').forEach(a=>{a.onclick=()=>openR(a.dataset.r);a.onkeydown=e=>{if(e.key==='Enter')openR(a.dataset.r)}});
+}
+function renderSess(){
+  $('sess').innerHTML=SESS.map((s,i)=>`<div class="it${done.includes(i)?' done':''}"><input type="checkbox" id="s-${i}" data-i="${i}" ${done.includes(i)?'checked':''}><label for="s-${i}"><b>${i+1}.</b> ${s}</label></div>`).join('')+`<button class="btn alt" id="sReset" style="margin-top:12px">Empezar de nuevo</button>`;
+  $('sess').querySelectorAll('input').forEach(c=>c.onchange=()=>{const i=+c.dataset.i;done=c.checked?[...done,i]:done.filter(x=>x!==i);try{localStorage.setItem('sintacc-sess',JSON.stringify(done))}catch(e){}renderSess()});
+  $('sReset').onclick=()=>{done=[];try{localStorage.setItem('sintacc-sess','[]')}catch(e){}renderSess()};
+}
+$('fzt').innerHTML=Object.keys(FZ).map(k=>{const r=R.find(x=>x.id===k);return `<tr><td><b>${r?r.n:'Puré mixto'}</b></td><td>${FZ[k][0]}</td><td>${FZ[k][1]}</td><td>${FZ[k][2]}</td></tr>`}).join('');
+$('weekShop').onclick=()=>{
+  const ids=[...new Set(MENU.flat().map(m=>m[1]).filter(Boolean))],agg={};
+  ids.forEach(id=>{const r=R.find(x=>x.id===id);r.i.forEach(x=>{if(x[2]==='—')return;const k=x[1].toLowerCase();(agg[k]=agg[k]||{name:x[1],cat:x[2],tacc:x[3],q:[]}).q.push(`${r.n} (${x[0]})`)})});
+  let n=0;
+  Object.values(agg).forEach(a=>{if(addItem(a.name,a.cat,a.tacc,a.q.join(' · ')))n++});
+  EXTRA.forEach(e=>{if(addItem(e[0],e[1],e[2],'Menú de la semana'))n++});
+  save();updCnt();toast(n?`Sumaste ${n} productos para toda la semana`:'Ya estaban en tu lista');
+};
+// ===== Choclín =====
+const WA='5491164987186'; // número de WhatsApp del buzón, ej: '5491112345678'
+const nz=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const DOC='Ante cualquier duda sobre su salud, consultá con su pediatra o gastroenterólogo.';
+const KB=[
+{k:['tacc','que es','celiac','celiaquia','gluten'],a:'La celiaquía es una condición en la que el gluten daña el intestino. El gluten está en el Trigo, la Avena, la Cebada y el Centeno: por eso se dice TACC.\n\nNo es una alergia que se "va": la dieta sin TACC es para toda la vida, y aunque no haya síntomas, cada miga hace daño por dentro.'},
+{k:['apto','logo','sello','sin gluten','etiqueta','como se','seguro','producto','marca','anmat','listado','comprar'],a:'Para saber si un producto es apto:\n\n1. Buscá el sello oficial en el envase: un círculo con espigas tachadas que dice "SIN GLUTEN". En envases más viejos dice "SIN TACC": los dos valen.\n2. Si no lo tiene, no se lo des, aunque los ingredientes parezcan bien.\n3. Ante la duda, consultá el listado oficial de alimentos libres de gluten de ANMAT (anmat.gob.ar).\n\nYo no puedo confirmarte marcas: las fórmulas cambian, y el envase con sello es lo que manda.'},
+{k:['avena'],p:20,a:'En Argentina la avena se excluye de la dieta del celíaco (es la A de TACC). No se la des, salvo que su médico indique otra cosa.'},
+{k:['naturalmente','natural','que puede comer','puede comer','permitido','alimentos'],a:'Sin gluten por naturaleza (frescos, sin procesar): carne, pollo, pescado, huevo, leche, frutas, verduras, papa, batata, mandioca, arroz, maíz/choclo, legumbres y quinoa.\n\nOjo: apenas están procesados o envasados (rebozados, salsas, legumbres sueltas, quesos rallados), necesitan el sello sin gluten.'},
+{k:['fiambre','jamon','salchicha','caldo','cubo','salsa','aderezo','mayonesa','ketchup','especia','condimento','escondido'],a:'El gluten se esconde mucho en: fiambres, salchichas, hamburguesas compradas, caldos en cubo, salsas, aderezos, especias y condimentos sueltos.\n\nTodo eso, solo con el sello oficial. Las especias (orégano, pimentón) suelen mezclarse con salvado de trigo: por eso el sello importa. La sal común sola es de bajo riesgo.'},
+{k:['golosina','caramelo','chocolate','helado','alfajor','galletita','snack','chupetin'],a:'Golosinas, helados, alfajores y galletitas: solo con sello sin gluten. Muchas tienen gluten o se fabrican en líneas compartidas.\n\nUna idea segura: los palitos helados caseros de yogur.',r:['hel','bud','chipa']},
+{k:['remedio','medicamento','jarabe','pastilla','antibiotico'],a:'Los medicamentos también pueden tener gluten en sus componentes. Preguntale siempre al farmacéutico o al médico que lo receta, y avisá que es celíaco. No dejes de darle un medicamento indicado sin consultar antes.'},
+{k:['comio','sin querer','accidente','se comio','contamino','le cayo mal','dolor','diarrea','vomit','sintoma','panza'],a:'Si comió gluten sin querer: no hay un remedio que lo "anule". Puede tener dolor de panza, diarrea, vómitos o estar molesto en las horas o días siguientes.\n\n• Dale líquidos de a poco y observalo.\n• Llevalo a la guardia si vomita mucho, tiene diarrea con sangre, está muy decaído, no hace pis o ves signos de deshidratación (boca seca, llanto sin lágrimas).\n• Contale a su gastroenterólogo lo que pasó.\n\n'+DOC},
+{k:['contaminacion','cruzada','tostadora','tabla','cocina','utensilio','olla','sarten','frasco','manteca','dulce de leche'],a:'Para evitar la contaminación cruzada en casa:\n\n• Tostadora, tabla y colador solo para él.\n• Frascos de dulce o manteca propios (un cuchillo con miga ya los contamina).\n• Cociná primero lo suyo y después lo del resto.\n• Nunca uses el agua de los fideos comunes ni el aceite de milanesas comunes.\n\nEn la pestaña "Cocina segura" está todo.'},
+{k:['freez','congel','frizar','descongel','cuanto dura','recalentar'],a:'Casi todo se puede freezar. Lo básico:\n\n• Enfriá rápido (máximo 1 hora) y freezá en porciones.\n• Etiquetá con fecha y "SIN TACC" en su propio sector.\n• Descongelá en la heladera, nunca en la mesada, y no recongeles.\n\nEn la pestaña "Freezer y menú" tenés cuánto dura cada cosa y el menú de la semana.'},
+{k:['cumple','cumpleanos','fiesta','torta','jardin','escuela','colegio','maestra','vianda'],a:'Para el jardín y los cumples:\n\n• Avisá por escrito a la maestra que es celíaco.\n• Mandale vianda y una cajita de "emergencia" con snacks seguros.\n• En cumples, llevá su porción de torta para que coma lo mismo que todos.',r:['torta','muf','chipa']},
+{k:['restaurante','comer afuera','delivery','pizzeria','rotiseria'],a:'Para comer afuera, preguntá si tienen menú Sin TACC con cocina separada. Que algo "no tenga harina" no alcanza si se cocina en la misma plancha o con el mismo aceite.'},
+{k:['harina','reemplazo','premezcla','maicena','fecula','almidon'],a:'Para reemplazar la harina de trigo:\n\n• Premezcla Sin TACC: para panes, budines, tortas y masas.\n• Fécula de mandioca: chipá y ñoquis.\n• Almidón de maíz: para espesar.\n\nTodas con sello sin gluten. Nunca compres harinas sueltas en dietética: se contaminan.',r:['pan','noq','chipa']},
+{k:['plastilina','masa de juego','porcelana','manualidad'],a:'La plastilina y la masa para modelar comunes llevan harina de trigo, y los chicos se llevan las manos a la boca. Buscá una apta o hacela en casa con fécula de mandioca o almidón de maíz con sello.'},
+{k:['hierro','anemia','calcio','vitamina','nutriente','fibra'],a:'Los chicos celíacos tienen que cuidar sobre todo hierro, calcio, vitamina D y fibra. Comé carne o legumbres con fruta cítrica (ayuda a absorber el hierro), 3 lácteos por día, y frutas y verduras.\n\nSi te preocupa algún valor, los análisis y suplementos los indica su médico.',r:['lent','pol','burg']},
+{k:['no come','no quiere','pesa','peso','flaco','crece','talla','apetito'],a:'Si te preocupa cuánto come, cuánto pesa o cómo crece, eso lo evalúa su pediatra con las curvas de crecimiento. Un truco que suele ayudar: que participe cocinando (las pizzetas de polenta son ideales).\n\n'+DOC,r:['pizz','nug']},
+{k:['desayuno'],a:'Ideas de desayuno:',r:['panq','muf','pan']},
+{k:['merienda'],a:'Ideas de merienda:',r:['chipa','bud','muf','hel']},
+{k:['cena','almuerzo','comida'],a:'Ideas para almuerzo o cena:',r:['mila','pol','burg','noq','lent','arroz']},
+{k:['rapido','facil','poco tiempo','apurada'],a:'Las más rápidas:',r:['panq','arroz','muf','chipa']},
+{k:['menu','semana','organizar','planificar'],a:'En la pestaña "Freezer y menú" tenés el menú de toda la semana y un botón que carga todas las compras de una.'},
+{k:['buzon','sugerencia','mejorar','error','falta','idea'],a:'¡Gracias! Tocá "Buzón de sugerencias" acá arriba y contanos. Lo leemos todo para mejorar la app.'},
+{k:['hola','buenas','buen dia'],a:'¡Hola! Soy Choclín 🌽 Preguntame lo que necesites sobre la cocina Sin TACC, o tocá una de las preguntas de abajo.'}
+];
+const QS=['¿Cómo sé si un producto es apto?','¿Puede comer avena?','Comió gluten sin querer','Ideas para la merienda','Para el cumple del jardín','¿Cómo freezo?','¿Con qué reemplazo la harina?'];
+let chat=[], aiP=null;
+try{aiP=window.claude?.use?.('sample')??null}catch(e){}
+function bubble(text,who,recs,foot){
+  const d=document.createElement('div');d.className='msg '+who;d.textContent=text;
+  (recs||[]).forEach(id=>{const r=R.find(x=>x.id===id);if(!r)return;const b=document.createElement('button');b.className='lk';b.textContent=r.n;b.onclick=()=>{closeH();openR(id)};d.appendChild(b)});
+  if(foot){const s=document.createElement('small');s.textContent=foot;d.appendChild(s)}
+  $('msgs').appendChild(d);d.scrollIntoView({block:'end'});return d;
+}
+function kb(q){
+  const t=nz(q);let best=null,sc=0;
+  KB.forEach(e=>{const s=e.k.reduce((a,k)=>a+(t.includes(nz(k))?k.length:0),0);const s2=s?s+(e.p||0):0;if(s2>sc){sc=s2;best=e}});
+  const rec=R.filter(r=>nz(r.n).split(' ').some(w=>w.length>4&&t.includes(w))).map(r=>r.id);
+  if(best)return{a:best.a,r:[...new Set([...(best.r||[]),...rec])].slice(0,5)};
+  if(rec.length)return{a:'Esto encontré en el recetario:',r:rec};
+  return null;
+}
+const SYS=`Sos Choclín, el ayudante de una app de cocina Sin TACC para mamás y papás de un nene celíaco de 5 años en Argentina. Hablás en español rioplatense, cálido, claro y simple (que lo entienda cualquiera). Respuestas cortas: máximo 6 a 8 renglones, sin markdown ni asteriscos.
+Reglas de seguridad, obligatorias:
+- La información sobre celiaquía tiene que ser exacta. Si no estás seguro, decilo y recomendá consultar al pediatra, gastroenterólogo o nutricionista.
+- Nunca afirmes que una marca o producto puntual es apto. Indicá siempre buscar el sello oficial (el nuevo dice "SIN GLUTEN"; en envases viejos dice "SIN TACC"; los dos son válidos) y el listado de ANMAT. Las especias y condimentos sí necesitan sello (suelen adulterarse con salvado); la sal común sola es de bajo riesgo.
+- En Argentina la avena se excluye de la dieta celíaca.
+- No des dosis de medicamentos ni diagnósticos. Ante vómitos persistentes, sangre, deshidratación o mucho decaimiento, indicá ir a la guardia.
+- No recomiendes comprar a granel.
+- Si preguntan algo que no tiene que ver con cocina, alimentación o vida diaria de un chico celíaco, respondé amablemente que solo podés ayudar con eso.
+Recetas que tiene la app (podés recomendarlas por su nombre): ${R.map(r=>r.n).join(', ')}.
+Pestañas de la app: Recetas, Freezer y menú, Lista de compras, Nutrición, Cocina segura, y Buzón de sugerencias para pedir mejoras.`;
+async function ask(q){
+  bubble(q,'me');chat.push({role:'user',content:q});
+  const k=kb(q);
+  if(k){bubble(k.a,'bot',k.r);chat.push({role:'assistant',content:k.a});return}
+  const s=aiP?await aiP.catch(()=>null):null;
+  if(s){
+    const d=bubble('Pensando…','bot');
+    try{
+      const msgs=[{role:'user',content:SYS+'\n\nPrimera pregunta de la mamá:'},{role:'assistant',content:'Entendido.'},...chat.slice(-8)];
+      if(msgs[2]&&msgs[2].role==='assistant')msgs.splice(2,1);
+      const r=await s(msgs,{cache:false,onText:({text})=>{d.textContent=text}});
+      d.textContent=r.text;const f=document.createElement('small');f.textContent='Respuesta generada con IA: chequeá siempre el sello sin gluten y, ante dudas de salud, a su médico.';d.appendChild(f);
+      chat.push({role:'assistant',content:r.text});
+    }catch(e){d.textContent=noAns}
+    return;
+  }
+  bubble(noAns,'bot');
+}
+const noAns='Sobre eso no tengo una respuesta segura todavía, y en celiaquía prefiero no adivinar. '+DOC+'\n\n¿Me ayudás a mejorar? Dejalo en el "Buzón de sugerencias" y lo sumamos a la app.';
+function openH(){$('help').classList.add('on');document.body.style.overflow='hidden';if(!$('msgs').children.length)bubble('¡Hola! Soy Choclín, tu ayudante Sin TACC 🌽\n¿En qué te ayudo hoy? Escribí tu pregunta o tocá una de abajo.','bot');setTimeout(()=>$('hIn').focus(),50)}
+function closeH(){$('help').classList.remove('on');document.body.style.overflow=''}
+$('fab').onclick=openH;$('hClose').onclick=closeH;
+$('help').onclick=e=>{if(e.target.id==='help')closeH()};
+$('qs').innerHTML=QS.map(q=>`<button type="button">${q}</button>`).join('');
+$('qs').querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent));
+$('hForm').onsubmit=e=>{e.preventDefault();const v=$('hIn').value.trim();if(!v)return;$('hIn').value='';ask(v)};
+document.querySelectorAll('.htabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.htabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.hb').forEach(x=>x.classList.toggle('on',x.id==='h-'+b.dataset.h));$('hForm').style.display=b.dataset.h==='chat'?'flex':'none'});
+const bTxt=()=>`📬 Buzón Cocina Sin TACC\nTipo: ${$('bTipo').value}\n${$('bNom').value.trim()?'De: '+$('bNom').value.trim()+'\n':''}\n${$('bMsg').value.trim()}`;
+const upWa=()=>{$('bWa').href=`https://wa.me/${WA}?text=${encodeURIComponent(bTxt())}`};
+['bTipo','bMsg','bNom'].forEach(i=>$(i).addEventListener('input',upWa));upWa();
+$('bWa').addEventListener('click',e=>{if(!$('bMsg').value.trim()){e.preventDefault();toast('Escribí tu mensaje primero');$('bMsg').focus()}else toast('¡Gracias por ayudarnos a mejorar!')});
+$('bCopy').onclick=async()=>{if(!$('bMsg').value.trim()){toast('Escribí tu mensaje primero');return}try{await navigator.clipboard.writeText(bTxt());toast('Mensaje copiado')}catch(e){toast('No se pudo copiar, seleccioná el texto')}};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeH()});
+
+// ===== Mis videos =====
+const ALT=/sin gluten|arroz|maiz|mandioca|garbanzo|almendra|coco|quinoa|quinua|trigo sarraceno|sin tacc|premezcla|sorgo|mijo|amaranto|lino|chia|legumbre/;
+const BAD=[
+[/\bharina\b/,'Harina de trigo','Reemplazala por premezcla Sin TACC (o la harina alternativa que diga la receta, con sello).',l=>!ALT.test(l)],
+[/\btrigo\b|\bespelta\b|\bkamut\b|\bbulgur\b|\bcus ?cus\b|\bcouscous\b|\bseitan\b|\bsemola\b|\bsalvado\b|\bgermen\b/,'Trigo o derivado','Tiene gluten. No es apto.'],
+[/\bavena\b/,'Avena','En Argentina se excluye de la dieta celíaca.'],
+[/\bcebada\b|\bcenteno\b|\bmalta\b|\bcerveza\b/,'Cebada, centeno o malta','Tienen gluten. No son aptos.'],
+[/pan rallado|rebozador/,'Pan rallado / rebozador','Solo Sin TACC con sello.',l=>!/sin tacc|sin gluten/.test(l)],
+[/\bpan\b|\bgalletitas?\b|\bfideos?\b|\bpasta\b|\btapas?\b|\bmasa\b|\bvainillas?\b|\bobleas?\b|\bbizcochuelo\b|\btostadas?\b/,'Pan, galletitas, fideos, tapas o masa','Comunes tienen trigo. Usá la versión Sin TACC con sello.',l=>!/sin tacc|sin gluten|de arroz|de maiz|de mandioca|de mani/.test(l)],
+[/salsa de soja|\bsoja\b.*salsa|\bshoyu\b/,'Salsa de soja','La común suele tener trigo. Solo con sello sin gluten.']
+];
+const LOGO=/polvo de hornear|levadura|almidon|fecula|maicena|premezcla|chocolate|cacao|dulce de leche|queso|fideo|pasta|mani|fiambre|jamon|salchicha|caldo|salsa|ketchup|mayonesa|mostaza|especia|condimento|pimenton|oregano|comino|curry|esencia|vainilla|grana|confite|crema|yogur|polenta|gelatina|colorante|lenteja|garbanzo|poroto|harina de|copos|cereal|golosina|helado|bicarbonato|azucar impalpable|chips/;
+function review(txt){
+  const lines=txt.split(/\n|,/).map(s=>s.trim()).filter(Boolean),bad=[],logo=[];
+  lines.forEach(raw=>{const l=nz(raw);let hit=false;
+    BAD.forEach(([re,t,why,cond])=>{if(!hit&&re.test(l)&&(!cond||cond(l))){bad.push([raw,t,why]);hit=true}});
+    if(!hit&&LOGO.test(l)&&!/sin tacc|sin gluten/.test(l))logo.push(raw)});
+  return{n:lines.length,bad,logo,st:!lines.length?'no':bad.length?'bad':logo.length?'warn':'ok'};
+}
+const SLBL={ok:'Revisado: sin alertas',warn:'Apto con productos con sello',bad:'Tiene ingredientes con gluten',no:'Sin revisar'};
+function revHTML(r){
+  if(r.st==='no')return '<div class="rev">Escribí los ingredientes para que Choclín los revise.</div>';
+  let h=`<div class="rev"><span class="badge b-${r.st}">${SLBL[r.st]}</span>`;
+  if(r.bad.length)h+=`<p class="t">Hay que cambiar:</p><ul>${r.bad.map(b=>`<li><b>${esc(b[0])}</b>: ${b[2]}</li>`).join('')}</ul>`;
+  if(r.logo.length)h+=`<p class="t">Comprar solo con sello sin gluten:</p><ul>${r.logo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  if(r.st==='ok')h+='<p style="margin:6px 0 0">No encontré ingredientes con gluten. Igual, todo lo envasado tiene que tener el sello sin gluten.</p>';
+  return h+'</div>';
+}
+let vids=[];try{vids=JSON.parse(localStorage.getItem('sintacc-videos')||'[]')}catch(e){}
+const vSave=()=>{try{localStorage.setItem('sintacc-videos',JSON.stringify(vids))}catch(e){}};
+const plat=u=>/youtu/.test(u)?'YouTube':/instagram/.test(u)?'Instagram':/facebook|fb\.watch/.test(u)?'Facebook':/tiktok/.test(u)?'TikTok':'Video';
+function renderVids(){
+  if(!vids.length){$('vList').innerHTML='<div class="box empty">Todavía no guardaste videos.</div>';return}
+  $('vList').innerHTML=vids.map(v=>{const r=review(v.ing||'');return `<div class="vcard"><span class="badge b-no">${plat(v.url)}</span> <span class="badge b-${r.st}">${SLBL[r.st]}</span><h3>${esc(v.nom||'Receta sin nombre')}</h3>${/^https:\/\//.test(v.url)?`<a class="ver" href="${esc(v.url)}" target="_blank" rel="noopener">Ver video</a>`:''}<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:800">Ingredientes y revisión</summary><p style="white-space:pre-wrap;margin:8px 0">${esc(v.ing||'—')}</p>${revHTML(r)}</details><button class="btn alt" data-vdel="${v.id}" style="margin-top:8px">Borrar</button></div>`}).join('');
+  $('vList').querySelectorAll('[data-vdel]').forEach(b=>b.onclick=()=>{vids=vids.filter(v=>v.id!==b.dataset.vdel);vSave();renderVids()});
+}
+$('vCheck').onclick=()=>{$('vRev').innerHTML=revHTML(review($('vIng').value))};
+$('vForm').onsubmit=e=>{e.preventDefault();const url=$('vUrl').value.trim(),nom=$('vNom').value.trim(),ing=$('vIng').value.trim();
+  if(!url&&!nom){toast('Poné el link o el nombre de la receta');return}
+  if(url&&!/^https:\/\//.test(url)){toast('El link tiene que empezar con https://');return}
+  vids.unshift({id:Date.now().toString(36),url,nom,ing});vSave();renderVids();
+  $('vRev').innerHTML=revHTML(review(ing));$('vForm').reset();toast('Video guardado')};
+KB.push({k:['video','instagram','youtube','facebook','tiktok','reel'],a:'En la pestaña "Mis videos" podés guardar recetas de Instagram, Facebook, YouTube o TikTok. Pegá el link y los ingredientes, y yo te marco si alguno tiene gluten o necesita el sello sin gluten.\n\nOjo: no puedo ver el video, reviso los ingredientes que escribís.'});
+renderVids();
+
+// ===== Para el peque =====
+const synth=window.speechSynthesis||null;
+let ttsP=null;try{ttsP=window.claude?.use?.('tts')??null}catch(e){}
+let ttsObj=null;if(ttsP)ttsP.then(t=>{ttsObj=t}).catch(()=>{});
+const clean=t=>t.replace(/[^\p{L}\p{N}\s.,!?¿¡:;'-]/gu,' ');
+// Voz grabada del Dr. Choclín (suena también dentro de la app de Claude)
+let VOZ=null,ac=null,curSrc=null,bufs={},speakId=0;
+fetch('voz.json').then(r=>r.ok?r.json():null).then(j=>{VOZ=j}).catch(()=>{});
+const actx=()=>{try{if(ac&&ac.state==='closed')ac=null;ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){}return ac};
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+addEventListener('pointerdown',()=>{actx()},{capture:true});
+async function playFile(f,id){
+  const c=actx();if(!c)return false;
+  try{
+    if(!bufs[f]){const r=await fetch(f);bufs[f]=await c.decodeAudioData(await r.arrayBuffer())}
+    if(id!==speakId)return true;
+    if(c.state!=='running')await c.resume();
+    const s=c.createBufferSource();s.buffer=bufs[f];s.connect(c.destination);s.start();curSrc=s;return true;
+  }catch(e){return false}
+}
+function speak(t){
+  hush();const id=++speakId;
+  if(VOZ&&VOZ[t]){actx();playFile(VOZ[t],id).then(ok=>{if(!ok&&id===speakId)fallback(t)});return true}
+  return fallback(t);
+}
+function fallback(t){
+  try{
+    if(synth&&typeof SpeechSynthesisUtterance!=='undefined'){const u=new SpeechSynthesisUtterance(clean(t));u.lang='es-AR';const vs=synth.getVoices();const v=vs.find(x=>/^es[-_](AR|419|US|MX)/i.test(x.lang))||vs.find(x=>/^es/i.test(x.lang));if(v)u.voice=v;u.rate=1.05;u.pitch=1.9;synth.speak(u);return true}
+    if(ttsObj){ttsObj.speak(clean(t),{rate:1.15,voice:'airy',language:'es'}).catch(()=>{});return true}
+  }catch(e){}
+  return false;
+}
+const hush=()=>{try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;try{synth&&synth.cancel()}catch(e){}try{ttsObj&&ttsObj.stop()}catch(e){}};
+const P={
+hi:'¡Hola! Soy el Dr. Choclín. ¿Jugamos? Tocá un dibujito para empezar. Y si tenés ganas de comer algo rico, tocá: ¿Qué quiero comer?',
+gq:f=>`${f[1]}. ¿Es amigo de tu pancita?`,
+gmsg:(f,ok)=>{const m=ok?(f[2]?`¡Muy bien! ${f[1]} es amigo de tu pancita.`:`¡Muy bien! ${f[1]} no es amigo de tu pancita: ${f[3]}.`):(f[2]?`¡Casi! ${f[1]} SÍ es amigo de tu pancita.`:`¡Casi! ${f[1]} no es amigo de tu pancita: ${f[3]}.`);return !f[2]&&f[4]?m+` ¡Pero no te pongas triste! Hay ${f[5]} Sin TACC para vos. Tocá el dibujito y pedíselo a mami.`:m},
+gend:'¡Muy bien, terminaste el juego! Y acordate: para cada comida que no es amiga, ¡hay una versión Sin TACC para vos! Tocá ¿Qué quiero comer? y elegí qué te cocina mami.',
+det0:n=>`¡Sos detective! Tocá los paquetes que tienen el sello: un círculo con espigas tachadas. Puede decir Sin Gluten o Sin TACC. Hay ${n}.`,
+det1:n=>`¡Segunda misión! Encontrá los ${n} paquetes con el sello.`,
+detAll:'¡Los encontraste todos! ¿Vamos a otra misión?',
+detEnd:'¡Detective genial! Ya sabés encontrar el sello. Cuando vayas al súper con mamá, ¡ayudala a buscarlo!',
+detOne:'¡Encontraste un sello! Seguí buscando.',
+detMiss:p=>`${p[1]} no tiene el sello. ¡Buscá otro!`,
+convQ:c=>c[0]+' '+c[2].map((o,j)=>(j?'O: ':'¿')+o[0].replace(/[¿?]/g,'')).join(' ')+'?',
+convEnd:'¡Lo hiciste genial! ¿Sabés por qué practicamos esto? Porque vos sos el guardián de tu cuerpo. Tus pelitos de la pancita confían en vos, y cada vez que preguntás si tiene el sello, los estás cuidando. Y no estás solo: mamá, papá y la seño te ayudan. ¡Sos un Guardián de la Pancita!',
+aIntro:'¡A comer! Mové al nene para atrapar lo rico: frutas, verduras y todo lo que tenga el sello sin gluten, que brilla. Lo que no brilla, ¡esquivalo!',
+aYum:['¡Ñam, qué rico!','¡Muy bien!','¡Eso tiene el sello!','¡Rico y sano!'],
+aBad:'¡Uy! Ese no tiene el sello. ¡Esquivalo la próxima!',
+aWin:'¡Ganaste! Atrapaste un montón de cosas ricas. ¡Tu pancita está feliz!',
+aLose:'¡Uy, tu pancita necesita descansar! ¿Probamos de nuevo? Acordate: lo que brilla con el sello, ¡sí!',
+bq:'¿Qué tenés ganas de comer? Tocá el dibujito que más te guste.',
+bpick:r=>`¡Qué rico! ${r.n}, Sin TACC y para vos. Tocá el botón amarillo y mostrale a mami la receta.`
+};
+const EM={chipa:'🧀',panq:'🥞',arroz:'🍚',tort:'🥔',mila:'🍗',pol:'🍲',burg:'🍔',pizz:'🍕',bud:'🍰',pan:'🍞',noq:'🥔',emp:'🥟',torta:'🎂',muf:'🧁',nug:'🍗',lent:'🍘',hel:'🍦',fideos:'🍝',pizza:'🍕',galle:'🍪'};
+let meds={};try{meds=JSON.parse(localStorage.getItem('sintacc-medallas')||'{}')}catch(e){}
+const MEDS=[['story','⭐','¿Por qué no lo puedo comer?','#FFD9E6','💭'],['game','🍎','¿Amigo de mi pancita?','#C9F2D6','💚'],['det','🔍','Detective del sello','#FFE9A8','🔍'],['conv','🎉','¿Qué digo si me convidan?','#D6E9FF','🎂'],['atrapa','😋','¡Atrapá lo rico!','#FFE0C2','🧒']];
+const TILES=[...MEDS,['busca','','¿Qué quiero comer?','#E6DBFF','😋']];
+const give=k=>{meds[k]=1;try{localStorage.setItem('sintacc-medallas',JSON.stringify(meds))}catch(e){}};
+const K=$('kidStage');
+const top=(title)=>`<div class="top"><button class="sbtn" id="kBack">◀ Volver</button><button class="sbtn" id="kSay" aria-label="Escuchar a Choclín">🔊 Escuchar</button></div><h3 style="font-size:22px;font-weight:900">${title}</h3>`;
+let sayNow='';
+function wire(){const b=$('kBack');if(b)b.onclick=()=>{hush();kidHome()};const s=$('kSay');if(s)s.onclick=()=>{if(!speak(sayNow))toast('Este celular no tiene la voz activada. ¡Leéselo vos!')}}
+function say(t,auto){sayNow=t;const e=$('kTxt');if(e)e.textContent=t;if(auto)speak(t)}
+function kidHome(){
+  const all=MEDS.every(m=>meds[m[0]]);
+  K.innerHTML=`<button class="big go" id="kHi" style="width:100%;margin-bottom:12px">🔊 Escuchá al Dr. Choclín</button><div class="tiles">${TILES.map(m=>`<button class="tile" style="background:${m[3]}" data-k="${m[0]}"><span class="em">${m[4]}</span>${m[2]}${meds[m[0]]?'<span class="got">¡Medalla ganada!</span>':''}</button>`).join('')}</div>
+  <div class="shelf"><b style="flex-basis:100%">Mis medallas</b>${MEDS.map(m=>`<span class="med${meds[m[0]]?' on':''}" title="${m[2]}">${m[1]}</span>`).join('')}${all?'<b style="color:#1b8a5a">¡Sos un Guardián de la Pancita!</b>':''}</div>`;
+  K.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{hush();({story,game,det,conv,busca,atrapa})[b.dataset.k](0)});
+  $('kHi').onclick=()=>{if(!speak(P.hi))toast('Este celular no tiene la voz activada. ¡Leéselo vos!')};
+}
+// --- cuento
+function villi(up){let s='';for(let i=0;i<11;i++){const x=22+i*16;s+=up?`<path d="M${x} 120 Q${x-4} 92 ${x} 70" stroke="#e57373" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="${x}" cy="68" r="6" fill="#ef9a9a"/>`:`<path d="M${x} 120 Q${x+8} 114 ${x+22} 112" stroke="#c79a9a" stroke-width="7" fill="none" stroke-linecap="round"/>`}
+  return `<svg viewBox="0 0 220 150" width="100%" style="max-width:340px"><rect x="6" y="40" width="208" height="100" rx="40" fill="#ffe0e6" stroke="#f48fb1" stroke-width="4"/>${s}${up?'<text x="186" y="40" font-size="28">✨</text>':'<text x="170" y="62" font-size="22" fill="#90a4ae" font-weight="900">zzz</text>'}</svg>`}
+const SC={
+hola:'<svg width="160" height="160" viewBox="0 0 100 100"><use href="#drchoclin"/></svg>',
+up:villi(1),down:villi(0),
+tacc:`<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:380px;margin:auto">${[['T','Trigo'],['A','Avena'],['C','Cebada'],['C','Centeno']].map(x=>`<div style="background:#FFE9A8;border-radius:16px;padding:8px 2px"><div style="font-size:40px;font-weight:900;color:#8a5a00">${x[0]}</div><div style="font-size:26px">🌾</div><b style="font-size:13px">${x[1]}</b></div>`).join('')}</div>`,
+mundo:'<div style="font-size:46px;line-height:1.3">🧒🏻👧🏽🧒🏾<br>👦🏼👧🏻🧒🏽<br>💛</div>',
+amigos:'<div style="font-size:44px;line-height:1.3">🍎🍌🥚🍗<br>🍚🥔🌽🥛<br>🥕🍓🐟🥩</div>',
+medalla:'<div style="font-size:110px">⭐</div>',
+guard:'<div style="font-size:52px;line-height:1.3">🛡️💂🛡️<br><span style="font-size:40px">🌾❓</span></div>',
+jugar:'<div style="font-size:50px;line-height:1.3">⚽🛝🎈<br>🧒🏻🤝👧🏽</div>'
+};
+const FEEL=[['bien','😊','Bien','¡Qué bueno que te sientas bien! Igual te voy a contar un secreto de tu pancita que está buenísimo saber.'],
+['noent','😕','No entiendo','Está perfecto no entenderlo todavía: es algo nuevo. Para eso estoy yo. Te lo voy a contar paso a paso.'],
+['triste','😢','Triste','Gracias por contármelo. Está bien sentirse triste cuando algo cambia. Si querés, contáselo también a mamá o a papá. Ahora vamos a ver juntos por qué pasa.'],
+['enojado','😠','Enojado','Te entiendo. A veces enoja que algo cambie sin que uno lo elija, y enojarse está bien. Vamos a ver juntos por qué pasa.'],
+['nose','🤷','No sé','No pasa nada si no sabés. A veces los sentimientos tardan en aparecer. Vamos a descubrir juntos qué le pasa a tu pancita.']];
+const FAV=[['🍓','Las frutas'],['🍗','El pollo'],['🍕','La pizza con sello'],['🥔','Las papas'],['🍚','El arroz'],['🥚','El huevo'],['🧀','El chipá'],['🍦','El helado de fruta']];
+const STORY=[
+['feel','¡Hola! Soy el Dr. Choclín. Hoy vamos a charlar sobre tu pancita. Antes, contame: ¿cómo te sentís con esto de que hay algunas comidas que ahora no podés comer? Tocá una carita.'],
+['up','Adentro de tu pancita hay un caminito muy largo: la tripita. Está llena de pelitos chiquititos, suavecitos como el pasto. Ellos atrapan lo bueno de la comida para darte energía para correr, jugar y crecer.'],
+['tacc','Hay cuatro granos que se llaman Trigo, Avena, Cebada y Centeno. Juntos forman la palabra TACC. Con ellos se hacen el pan, las galletitas y los fideos comunes.'],
+['guard','Tu cuerpo tiene guardianes, como soldaditos, que te cuidan de los bichitos que enferman. Pero en tu cuerpo, cuando llega el TACC, los guardianes se confunden: creen que es un bichito y salen a pelear.'],
+['down','En esa pelea, los pelitos de la pancita se cansan y se acuestan. Entonces te puede doler la panza, te podés sentir cansado, y te cuesta atrapar lo bueno de la comida para crecer.'],
+['mundo','¿Es culpa de alguien? ¡No! No es culpa tuya ni de nadie. Tu cuerpo es así, como algunos tienen el pelo con rulos y otros lacio. En todo el mundo hay muchísimos chicos como vos: se llaman celíacos.'],
+['up','Y acá viene lo mejor: cuando comés sin TACC, los guardianes se tranquilizan y los pelitos se paran otra vez, fuertes y contentos. ¡Vos sos el que los cuida!'],
+['jugar','Ser celíaco no se contagia, y podés hacer todo lo que hacen tus amigos: correr, jugar, ir a los cumples y a la plaza. Lo único distinto es lo que comés.'],
+['fav','Ahora te pregunto yo: de todas estas cosas ricas que son amigas de tu pancita, ¿cuál te gusta más? Tocá tu favorita.'],
+['medalla','¡Ahora sos un Guardián de la Pancita, y un fanático de la comida rica que te hace fuerte! Pedile a mamá o a papá que cocinen juntos tu comida favorita. Y cuando quieras, jugamos otra vez.']
+];
+const favMsg=f=>`¡Mmm, ${f[1].toLowerCase()}! ¡Gran elección! Es súper amiga de tu pancita. Cada vez que la comés, ¡le das superpoderes a tus pelitos!`;
+function story(i){
+  const s=STORY[i],n=STORY.length;if(i===n-1)give('story');
+  let mid=SC[s[0]]||'';
+  if(s[0]==='feel')mid=SC.hola+`<div class="pk" id="kChoice" style="grid-template-columns:repeat(5,minmax(0,1fr))">${FEEL.map((f,j)=>`<button class="pkg" style="background:var(--tint);color:var(--ink);min-height:96px" data-f="${j}"><span style="font-size:40px">${f[1]}</span><span style="font-size:13px">${f[2]}</span></button>`).join('')}</div>`;
+  if(s[0]==='fav')mid=`<div class="pk" id="kChoice" style="grid-template-columns:repeat(4,minmax(0,1fr))">${FAV.map((f,j)=>`<button class="pkg" style="background:var(--tint);color:var(--ink);min-height:96px" data-v="${j}"><span style="font-size:40px">${f[0]}</span><span style="font-size:12px">${f[1]}</span></button>`).join('')}</div>`;
+  const ask=s[0]==='feel'||s[0]==='fav';
+  K.innerHTML=`<div class="stage">${top('¿Por qué no lo puedo comer?')}<div class="prog">${STORY.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><div style="margin:10px 0">${mid}</div><p class="say" id="kTxt"></p><div class="row" style="justify-content:center">${i>0?'<button class="big ghost" id="kPrev">◀ Atrás</button>':''}${i<n-1?`<button class="big go" id="kNext"${ask?' style="display:none"':''}>Seguir ▶</button>`:'<button class="big go" id="kFav">😋 Elegir qué comer</button><button class="big ghost" id="kEnd">¡Terminé!</button>'}</div></div>`;
+  wire();say(s[1],true);
+  if(ask)K.querySelectorAll('#kChoice button').forEach(b=>b.onclick=()=>{
+    K.querySelectorAll('#kChoice button').forEach(x=>x.style.outline='');b.style.outline='4px solid #1b8a5a';
+    if(s[0]==='feel'){const f=FEEL[+b.dataset.f];say(f[3],true);try{localStorage.setItem('sintacc-siente',JSON.stringify([f[1]+' '+f[2],new Date().toLocaleDateString('es-AR')]));showFeel()}catch(e){}}
+    else say(favMsg(FAV[+b.dataset.v]),true);
+    $('kNext').style.display='';
+  });
+  if($('kPrev'))$('kPrev').onclick=()=>story(i-1);
+  if($('kNext'))$('kNext').onclick=()=>story(i+1);
+  if($('kEnd'))$('kEnd').onclick=()=>{hush();kidHome()};
+  if($('kFav'))$('kFav').onclick=()=>{hush();busca()};
+}
+function showFeel(){try{const v=JSON.parse(localStorage.getItem('sintacc-siente')||'null');const e=$('feelNote');if(v&&e)e.textContent=`En el cuento, tu peque eligió que se siente: ${v[0]} (${v[1]}). Puede ser un buen momento para charlarlo.`}catch(e){}}
+// --- juego amigo
+const FOODS=[['🍎','La manzana',1],['🍝','Los fideos con tuco comunes',0,'los fideos comunes están hechos con trigo',['fideos','noq'],'fideos con tuco'],['🥚','El huevo',1],['🍪','Las galletitas comunes',0,'tienen harina de trigo',['galle','chipa'],'galletitas'],['🍌','La banana',1],['🍕','La pizza común',0,'la masa común tiene trigo',['pizza','pizz'],'pizza'],['🍚','El arroz',1],['🥖','El pan de la panadería',0,'el pan común tiene trigo',['pan','chipa'],'pan'],['🌽','El choclo',1],['🎂','La torta de la panadería',0,'la torta común tiene harina de trigo',['torta','bud'],'torta'],['🍗','El pollo',1],['🥣','El cereal de avena',0,'la avena no es amiga de tu pancita',['panq','muf'],'desayunos riquísimos'],['🍔','La hamburguesa con pan común',0,'el pan común tiene trigo',['burg','nug'],'hamburguesas y nuggets'],['🥔','La papa',1]];
+const altHTML=ids=>`<div style="background:#FFF6DC;border-radius:20px;padding:12px;margin-top:10px"><b style="font-size:19px;color:#14262d">¡Pero hay una versión para vos!</b><div class="pk" style="grid-template-columns:repeat(${ids.length},minmax(0,1fr))">${ids.map(id=>{const r=R.find(x=>x.id===id);return `<button class="pkg" style="background:#fff" data-rid="${id}"><span style="font-size:48px">${EM[id]||'🍽️'}</span><span>${r.n}</span><span style="background:#FFC93C;border-radius:99px;padding:4px 10px;font-size:13px">💛 Pedile a mami</span></button>`}).join('')}</div></div>`;
+const wireAlt=()=>K.querySelectorAll('[data-rid]').forEach(b=>b.onclick=()=>{hush();openR(b.dataset.rid,true)});
+function game(i,pts){
+  pts=pts||0;
+  if(i>=FOODS.length){give('game');K.innerHTML=`<div class="stage">${top('¿Amigo de mi pancita?')}<div class="food">🏅</div><p class="say" id="kTxt"></p><button class="big go" id="kEnd">¡Volver a las medallas!</button></div>`;wire();say(P.gend,true);$('kEnd').onclick=()=>{hush();kidHome()};return}
+  const f=FOODS[i];
+  K.innerHTML=`<div class="stage">${top('¿Amigo de mi pancita?')}<div class="prog">${FOODS.map((_,j)=>`<i class="${j<i?'on':''}"></i>`).join('')}</div><div class="food">${f[0]}</div><p class="say" id="kTxt"></p><div class="row" style="justify-content:center;flex-direction:column;align-items:stretch" id="kBtns"><button class="big yes" data-a="1">💚 ¡Amigo!</button><button class="big no" data-a="0">✋ No es amigo</button></div></div>`;
+  wire();say(P.gq(f),true);
+  K.querySelectorAll('#kBtns button').forEach(b=>b.onclick=()=>{
+    const ok=+b.dataset.a===f[2];
+    const msg=P.gmsg(f,ok);if(ok){plim();burst(b,1)}else{buzz();burst(b,0)}
+    const alt=!f[2]&&f[4]?f[4]:null;
+    $('kBtns').innerHTML=(alt?altHTML(alt):'')+'<button class="big go" id="kNext" style="margin-top:12px">Seguir ▶</button>';
+    say(msg,true);if(alt){wireAlt();setTimeout(()=>$('kBtns').scrollIntoView({behavior:'smooth',block:'center'}),300)}
+    $('kNext').onclick=()=>game(i+1,pts+(ok?1:0));
+  });
+}
+// --- detective
+const SEALN='<svg viewBox="-4 0 48 50" width="56" height="58" aria-label="sello"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#E4572E" stroke-width="3"/><path d="M20 30V10M20 14l-5-3M20 14l5-3M20 19l-5-3M20 19l5-3M20 24l-5-3M20 24l5-3" stroke="#C98A00" stroke-width="2.2" stroke-linecap="round"/><path d="M8 32L32 8" stroke="#E4572E" stroke-width="3.5"/><text x="20" y="48.5" font-size="6" font-weight="900" text-anchor="middle" fill="#E4572E">SIN GLUTEN</text></svg>';
+const SEALO='<svg viewBox="-4 0 48 50" width="56" height="58" aria-label="sello"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#E4572E" stroke-width="3"/><path d="M20 30V10M20 14l-5-3M20 14l5-3M20 19l-5-3M20 19l5-3M20 24l-5-3M20 24l5-3" stroke="#C98A00" stroke-width="2.2" stroke-linecap="round"/><path d="M8 32L32 8" stroke="#E4572E" stroke-width="3.5"/><text x="20" y="48.5" font-size="7" font-weight="900" text-anchor="middle" fill="#E4572E">SIN TACC</text></svg>';
+const ROUNDS=[[['🍪','Galletitas','#FFD9B3',1],['🍝','Fideos','#FFF1A8',0],['🍞','Pan','#F3D7B0',1],['🥣','Cereal','#D6E9FF',0],['🍫','Chocolate','#E8CBB8',1],['🧁','Budín','#FFD9E6',0]],[['🍕','Prepizza','#FFD2C2',0],['🥨','Snack','#FFF1A8',2],['🍰','Bizcochuelo','#FFE0F0',1],['🍝','Fideos','#E3F4D9',2],['🥖','Pan','#F3D7B0',0],['🍪','Galletitas','#D6E9FF',0]]];
+function det(r){
+  const R0=ROUNDS[r],need=R0.filter(p=>p[3]).length;let found=0;
+  K.innerHTML=`<div class="stage">${top('Detective del sello')}<p class="say" id="kTxt"></p><div class="pk">${R0.map((p,j)=>`<button class="pkg" style="background:${p[2]}" data-j="${j}"><span style="font-size:44px">${p[0]}</span>${p[3]?(p[3]===2?SEALO:SEALN):'<span style="height:58px"></span>'}<span>${p[1]}</span></button>`).join('')}</div><div id="kMore"></div></div>`;
+  wire();say(r===0?P.det0(need):P.det1(need),true);
+  K.querySelectorAll('.pkg').forEach(b=>b.onclick=()=>{
+    const p=R0[+b.dataset.j];if(b.classList.contains('found'))return;
+    if(p[3]){plim();burst(b,1);b.classList.add('found');found++;
+      if(found===need){if(r<ROUNDS.length-1){say(P.detAll,true);$('kMore').innerHTML='<button class="big go" id="kNext">Otra misión ▶</button>';$('kNext').onclick=()=>det(r+1)}
+      else{give('det');say(P.detEnd,true);$('kMore').innerHTML='<button class="big go" id="kEnd">¡Ganaste la medalla! 🔍</button>';$('kEnd').onclick=()=>{hush();kidHome()}}}
+      else say(P.detOne,true)}
+    else{buzz();b.classList.remove('miss');void b.offsetWidth;b.classList.add('miss');say(P.detMiss(p),true)}
+  });
+}
+// --- qué digo si me convidan
+const CONV=[
+['¡Llegaste al cumple de Tomi! Hay globos, música y una torta enorme. La mamá de Tomi te ofrece una porción. ¿Qué le decís?','Pista: acordate del sello. ¿Qué le podés preguntar?',[['¿Tiene el sello sin gluten? Si no, gracias: ¡yo traje la mía!',1,'¡Bieeen! Preguntaste como un campeón. Así cuidás tu pancita y festejás igual que todos.'],['¡Sí, gracias! Y me la como.',0,'Uy, casi. La torta de la panadería tiene trigo, y a tu pancita no le cae bien. ¡Probá otra vez, vos podés!']]],
+['Estás en el jardín y tu amiga Sofi abre un paquete de galletitas. ¿Querés?, te dice. ¿Qué hacés?','Pista: ¿y si le convidás algo tuyo?',[['Me las como a escondidas para que nadie se entere.',0,'Mmm, no. A escondidas no: tu pancita igual se entera. ¡Probá otra vez!'],['No, gracias, soy celíaco. ¿Querés probar de las mías?',1,'¡Qué buena idea! Así comparten igual. ¡Sos un genio!']]],
+['¡Domingo en lo de la abuela! Hizo pan casero y huele riquísimo. Tomá, mi amor, te dice. ¿Qué le preguntás?','Pista: preguntale con qué harina lo hizo.',[['Como un poquito, total lo hizo la abuela.',0,'La abuela lo hace con mucho amor, pero si usó harina común, no es amigo de tu pancita. ¡Intentá de nuevo!'],['Abuela, ¿lo hiciste con harina sin gluten?',1,'¡Perfecto! Preguntar siempre está bien. Y la abuela va a estar orgullosa de vos.']]],
+['¡Sorpresa! La seño reparte caramelos a todos y te toca a vos. ¿Qué hacés?','Pista: vos tenés una cajita con cosas ricas.',[['Lo agarro y me lo como rapidito.',0,'¡Ups! Primero preguntá: algunos caramelos tienen gluten. ¡Dale, otra vez!'],['Le pregunto a la seño si tiene el sello, o como uno de mi cajita.',1,'¡Excelente! Siempre tenés algo rico tuyo esperándote.']]],
+['Comiste algo y de repente te empieza a doler mucho la panza. ¿Qué hacés?','Pista: ¿a quién le podés contar?',[['No digo nada y me aguanto.',0,'No hace falta aguantarse. Los grandes están para cuidarte. ¡Probá otra vez!'],['Le aviso enseguida a mamá, a papá o a la seño.',1,'¡Exacto! Avisar a un grande es de valientes.']]]
+];
+// sonidos de juego
+function plim(){try{const c=actx();if(!c)return;const n=c.currentTime;[[1046.5,0],[1568,.09],[2093,.18]].forEach(([f,d])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,n+d);g.gain.linearRampToValueAtTime(.22,n+d+.01);g.gain.exponentialRampToValueAtTime(.001,n+d+.6);o.connect(g);g.connect(c.destination);o.start(n+d);o.stop(n+d+.65)})}catch(e){}}
+function buzz(){try{const c=actx();if(!c)return;const n=c.currentTime;[0,.2].forEach(d=>{const o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.setValueAtTime(150,n+d);o.frequency.linearRampToValueAtTime(110,n+d+.16);g.gain.setValueAtTime(.12,n+d);g.gain.exponentialRampToValueAtTime(.001,n+d+.17);o.connect(g);g.connect(c.destination);o.start(n+d);o.stop(n+d+.18)})}catch(e){}}
+function burst(el,ok){const r=el.getBoundingClientRect(),host=document.body;const n=ok?10:1;for(let k=0;k<n;k++){const s=document.createElement('span');s.className='fx';s.textContent=ok?(['✨','⭐','💚'][k%3]):'✖';const x=r.left+r.width*(ok?Math.random():.5),y=r.top+r.height/2;s.style.cssText=`left:${x}px;top:${y}px;--dx:${ok?(Math.random()*160-80):0}px;--dy:${ok?(-60-Math.random()*90):-30}px;font-size:${ok?26:64}px;color:#e53935`;host.appendChild(s);setTimeout(()=>s.remove(),900)}}
+let convT=0,convS=0;
+function conv(i){
+  clearTimeout(convT);clearTimeout(convS);
+  if(i>=CONV.length){give('conv');
+    K.innerHTML=`<div class="stage">${top('¿Qué digo si me convidan?')}<div style="margin:6px 0">${SC.up}</div><div class="food" style="font-size:64px">🛡️🏅</div><p class="say" id="kTxt"></p><button class="big go" id="kEnd">¡Soy un Guardián!</button></div>`;
+    wire();say(P.convEnd,true);$('kEnd').onclick=()=>{hush();kidHome()};return}
+  const c=CONV[i];
+  K.innerHTML=`<div class="stage">${top('¿Qué digo si me convidan?')}<div class="prog">${CONV.map((_,j)=>`<i class="${j<i?'on':''}"></i>`).join('')}</div><p class="say" id="kTxt"></p><div class="opts" id="kOpts">${c[2].map((o,j)=>`<button class="big" data-j="${j}">${o[0]}</button>`).join('')}</div><div class="row" style="justify-content:center;margin-top:10px" id="kMore"><button class="big ghost" id="kHint">💡 Ayudita</button></div></div>`;
+  wire();say(P.convQ(c),true);$('kTxt').textContent=c[0];
+  const right=[...K.querySelectorAll('#kOpts button')].find(b=>c[2][+b.dataset.j][1]);
+  const hint=()=>{if(!right||right.disabled)return;right.classList.add('hint')};
+  convT=setTimeout(hint,14000);
+  $('kHint').onclick=()=>{hint();say(c[1],true)};
+  K.querySelectorAll('#kOpts button').forEach(b=>b.onclick=()=>{
+    const o=c[2][+b.dataset.j];
+    if(o[1]){clearTimeout(convT);plim();burst(b,1);b.classList.remove('hint');b.classList.add('right','glow');K.querySelectorAll('#kOpts button').forEach(x=>x.disabled=true);clearTimeout(convS);convS=setTimeout(()=>say(o[2],true),350);
+      $('kMore').innerHTML='<button class="big go" id="kNext">Seguir ▶</button>';$('kNext').onclick=()=>conv(i+1)}
+    else{buzz();burst(b,0);b.classList.remove('miss');void b.offsetWidth;b.classList.add('wrong','miss');clearTimeout(convS);convS=setTimeout(()=>say(o[2],true),350);clearTimeout(convT);convT=setTimeout(hint,4000)}
+  });
+}
+// --- ¡Atrapá lo rico!
+let aRun=null;
+function atrapa(){
+  if(aRun)aRun.stop();
+  K.innerHTML=`<div class="stage" style="padding:10px">${top('¡Atrapá lo rico!')}<p class="say" id="kTxt" style="min-height:0;font-size:18px"></p>
+  <div style="display:flex;justify-content:space-between;font-weight:900;font-size:20px;margin:4px 6px"><span id="aSc">⭐ 0</span><span id="aT">⏱ 45</span><span id="aLv">💛💛💛</span></div>
+  <canvas id="aCv" style="width:100%;height:min(62vh,520px);display:block;border-radius:18px;background:linear-gradient(#bfe9ff,#fff6dc);touch-action:none"></canvas>
+  <div class="row" style="justify-content:center;margin-top:10px" id="aCtl"><button class="big ghost" id="aL" aria-label="Izquierda" style="min-width:90px">◀</button><button class="big go" id="aGo">¡Jugar!</button><button class="big ghost" id="aR" aria-label="Derecha" style="min-width:90px">▶</button></div></div>`;
+  wire();say(P.aIntro,true);
+  const kb=$('kBack');kb.onclick=()=>{if(aRun)aRun.stop();hush();kidHome()};
+  const cv=$('aCv'),cx=cv.getContext('2d');let W=0,H=0,dpr=Math.min(2,window.devicePixelRatio||1);
+  const size=()=>{const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};size();
+  const GOOD=['🍎','🍌','🥕','🍓','🥚','🍗','🌽','🍚','🥛','🍉','🥔','🍇'],PK=['🍪','🍞','🍕','🧁','🍝','🥐','🍩'];
+  let kidX=W/2,target=W/2,items=[],score=0,lives=3,t0=0,last=0,spawnT=0,mouth=0,yumN=0,running=false,raf=0,left=0,right=0,sparks=[];
+  const seal=(x,y,r)=>{cx.save();cx.fillStyle='#fff';cx.strokeStyle='#E4572E';cx.lineWidth=2.5;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.stroke();cx.strokeStyle='#C98A00';cx.lineWidth=1.8;cx.beginPath();cx.moveTo(x,y+r*.6);cx.lineTo(x,y-r*.6);for(const d of[-.3,0,.3]){cx.moveTo(x,y+d*r);cx.lineTo(x-r*.35,y+d*r-r*.25);cx.moveTo(x,y+d*r);cx.lineTo(x+r*.35,y+d*r-r*.25)}cx.stroke();cx.strokeStyle='#E4572E';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(x-r*.7,y+r*.7);cx.lineTo(x+r*.7,y-r*.7);cx.stroke();cx.restore()};
+  function spawn(el){const r=Math.random();let it;
+    if(r<.45)it={e:GOOD[Math.random()*GOOD.length|0],good:1,sealed:0};
+    else if(r<.7)it={e:PK[Math.random()*PK.length|0],good:1,sealed:1};
+    else it={e:PK[Math.random()*PK.length|0],good:0,sealed:0};
+    it.x=30+Math.random()*(W-60);it.y=-30;it.v=(90+Math.min(el,40)*3.2)*(0.85+Math.random()*.3);it.rot=Math.random()*6;items.push(it)}
+  function drawItem(it,now){
+    cx.save();cx.translate(it.x,it.y);
+    if(it.good){const g=cx.createRadialGradient(0,0,6,0,0,40);g.addColorStop(0,'rgba(255,230,90,.95)');g.addColorStop(1,'rgba(255,230,90,0)');cx.fillStyle=g;cx.beginPath();cx.arc(0,0,40,0,7);cx.fill();
+      for(let k=0;k<4;k++){const a=now/400+k*1.57,rr=30;cx.fillStyle='#fff';cx.font='14px sans-serif';cx.fillText('✦',Math.cos(a)*rr-5,Math.sin(a)*rr+5)}
+      cx.font='38px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(it.e,0,0);if(it.sealed)seal(16,16,10);}
+    else{cx.fillStyle='rgba(120,130,140,.35)';cx.beginPath();cx.arc(0,0,27,0,7);cx.fill();cx.setLineDash([4,4]);cx.strokeStyle='rgba(90,100,110,.6)';cx.lineWidth=2;cx.stroke();cx.globalAlpha=.45;cx.font='34px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(it.e,0,0)}
+    cx.restore()}
+  function drawKid(){const y=H-58,x=kidX;
+    cx.save();cx.fillStyle='#4FC3F7';cx.beginPath();cx.ellipse(x,H+10,46,40,0,Math.PI,0);cx.fill();
+    cx.fillStyle='#FFD7B5';cx.beginPath();cx.arc(x,y,40,0,7);cx.fill();
+    cx.fillStyle='#6D4C41';cx.beginPath();cx.arc(x,y-14,40,Math.PI*1.05,Math.PI*1.95);cx.fill();
+    cx.fillStyle='#14262d';cx.beginPath();cx.arc(x-14,y-6,4.5,0,7);cx.arc(x+14,y-6,4.5,0,7);cx.fill();
+    cx.fillStyle='#FF8A80';cx.globalAlpha=.7;cx.beginPath();cx.arc(x-24,y+6,6,0,7);cx.arc(x+24,y+6,6,0,7);cx.fill();cx.globalAlpha=1;
+    const m=4+mouth*16;cx.fillStyle='#8B1E2D';cx.beginPath();cx.ellipse(x,y+16,12+mouth*4,m,0,0,7);cx.fill();
+    if(mouth>.4){cx.fillStyle='#FF8A80';cx.beginPath();cx.ellipse(x,y+16+m*.5,8,m*.35,0,0,7);cx.fill()}
+    cx.restore()}
+  function sfx(good){try{const c=actx();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=good?'triangle':'sine';const n=c.currentTime;if(good){o.frequency.setValueAtTime(520,n);o.frequency.exponentialRampToValueAtTime(980,n+.12)}else{o.frequency.setValueAtTime(330,n);o.frequency.exponentialRampToValueAtTime(160,n+.25)}g.gain.setValueAtTime(.18,n);g.gain.exponentialRampToValueAtTime(.001,n+.3);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+.32)}catch(e){}}
+  function hud(){$('aSc').textContent='⭐ '+score;$('aLv').textContent='💛'.repeat(lives)+'🤍'.repeat(3-lives)}
+  function frame(now){
+    if(!running)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;const el=(now-t0)/1000,rem=Math.max(0,45-el);$('aT').textContent='⏱ '+Math.ceil(rem);
+    if(left)target-=420*dt;if(right)target+=420*dt;target=Math.max(40,Math.min(W-40,target));kidX+=(target-kidX)*Math.min(1,dt*14);
+    spawnT-=dt;if(spawnT<=0){spawn(el);spawnT=Math.max(.5,1.05-el*.012)}
+    let near=0;const my=H-42;
+    items.forEach(it=>{it.y+=it.v*dt;if(Math.abs(it.x-kidX)<60&&it.y>my-140&&it.y<my)near=1;
+      if(!it.done&&it.y>my-14&&it.y<my+24&&Math.abs(it.x-kidX)<38){it.done=1;
+        if(it.good){score++;sfx(1);sparks.push({x:it.x,y:my-20,t:now,s:'¡Ñam!'});yumN++;if(yumN%5===1)speak(P.aYum[(yumN/5|0)%P.aYum.length])}
+        else{lives--;sfx(0);sparks.push({x:it.x,y:my-20,t:now,s:'¡Uy!'});speak(P.aBad);if(navigator.vibrate)try{navigator.vibrate(120)}catch(e){}}
+        hud()}});
+    items=items.filter(it=>!it.done&&it.y<H+40);
+    mouth+=((near?1:0)-mouth)*Math.min(1,dt*10);
+    cx.clearRect(0,0,W,H);cx.fillStyle='#8BC34A';cx.fillRect(0,H-14,W,14);
+    items.forEach(it=>drawItem(it,now));drawKid();
+    sparks=sparks.filter(s=>now-s.t<700);sparks.forEach(s=>{cx.globalAlpha=1-(now-s.t)/700;cx.fillStyle=s.s==='¡Ñam!'?'#1b8a5a':'#E4572E';cx.font='900 22px Nunito,sans-serif';cx.textAlign='center';cx.fillText(s.s,s.x,s.y-(now-s.t)/12);cx.globalAlpha=1});
+    if(lives<=0)return end(false);if(rem<=0)return end(true);
+    raf=requestAnimationFrame(frame)}
+  function end(win){running=false;cancelAnimationFrame(raf);if(win)give('atrapa');
+    say(win?P.aWin:P.aLose,true);$('aCtl').innerHTML=`<button class="big go" id="aGo">${win?'¡Jugar otra vez!':'¡Probar de nuevo!'}</button>`;$('aGo').onclick=start;
+    cx.fillStyle='rgba(255,255,255,.75)';cx.fillRect(0,0,W,H);cx.fillStyle='#14262d';cx.textAlign='center';cx.font='900 30px Nunito,sans-serif';cx.fillText(win?'¡Ganaste! 🏅':'¡Casi!',W/2,H/2-10);cx.font='800 20px Nunito,sans-serif';cx.fillText('⭐ '+score+' cosas ricas',W/2,H/2+24)}
+  function start(){size();items=[];score=0;lives=3;yumN=0;kidX=target=W/2;t0=performance.now();last=0;spawnT=.3;running=true;hud();hush();
+    $('aCtl').innerHTML='<button class="big ghost" id="aL" aria-label="Izquierda" style="min-width:110px">◀</button><button class="big ghost" id="aR" aria-label="Derecha" style="min-width:110px">▶</button>';hold();try{cv.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}raf=requestAnimationFrame(frame)}
+  function hold(){for(const[id,set]of[['aL',v=>left=v],['aR',v=>right=v]]){const b=$(id);if(!b)continue;b.onpointerdown=e=>{e.preventDefault();set(1)};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>set(0)}}
+  const mv=e=>{const r=cv.getBoundingClientRect();target=e.clientX-r.left};
+  cv.addEventListener('pointerdown',e=>{mv(e);cv.setPointerCapture?.(e.pointerId)});cv.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')mv(e)});
+  const key=e=>{if(!running)return;const d=e.type==='keydown';if(e.key==='ArrowLeft'){left=d;e.preventDefault()}if(e.key==='ArrowRight'){right=d;e.preventDefault()}};
+  addEventListener('keydown',key);addEventListener('keyup',key);
+  $('aGo').onclick=start;hold();
+  cx.clearRect(0,0,W,H);drawKid();drawItem({x:W*.3,y:H*.3,e:'🍎',good:1},performance.now());drawItem({x:W*.55,y:H*.22,e:'🍪',good:1,sealed:1},performance.now());drawItem({x:W*.78,y:H*.35,e:'🍞',good:0},performance.now());
+  aRun={stop(){running=false;cancelAnimationFrame(raf);removeEventListener('keydown',key);removeEventListener('keyup',key);aRun=null}};
+}
+// --- ¿Qué quiero comer?
+function busca(){
+  const ids=BUSCA;
+  K.innerHTML=`<div class="stage">${top('¿Qué quiero comer?')}<p class="say" id="kTxt"></p><div class="pk">${ids.map(id=>`<button class="pkg" style="background:var(--tint);color:var(--ink)" data-pick="${id}"><span style="font-size:46px">${EM[id]}</span><span>${R.find(r=>r.id===id).n}</span></button>`).join('')}</div></div>`;
+  wire();say(P.bq,true);
+  K.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+    const r=R.find(x=>x.id===b.dataset.pick);
+    K.innerHTML=`<div class="stage">${top('¿Qué quiero comer?')}<div class="food">${EM[r.id]}</div><p class="say" id="kTxt"></p><div class="opts"><button class="big go" id="kMami" style="text-align:center">💛 Mostrale a mami</button><button class="big ghost" id="kOtra" style="text-align:center">Elegir otra</button></div></div>`;
+    wire();say(P.bpick(r),true);
+    $('kMami').onclick=()=>{hush();openR(r.id,true)};$('kOtra').onclick=()=>busca();
+  });
+}
+const BUSCA=['pizza','fideos','galle','mila','nug','burg','emp','torta','panq','chipa','pan','bud','hel','muf','noq','arroz'];
+window.__phrases=()=>{const a=[P.aIntro,...P.aYum,P.aBad,P.aWin,P.aLose,P.hi,P.gend,P.detAll,P.detEnd,P.detOne,P.convEnd,P.bq];STORY.forEach(s=>a.push(s[1]));FEEL.forEach(f=>a.push(f[3]));FAV.forEach(f=>a.push(favMsg(f)));FOODS.forEach(f=>{a.push(P.gq(f),P.gmsg(f,1),P.gmsg(f,0))});ROUNDS.forEach((r,i)=>{a.push((i?P.det1:P.det0)(r.filter(p=>p[3]).length));r.forEach(p=>{if(!p[3])a.push(P.detMiss(p))})});CONV.forEach(c=>{a.push(P.convQ(c),c[1]);c[2].forEach(o=>a.push(o[2]))});BUSCA.forEach(id=>a.push(P.bpick(R.find(r=>r.id===id))));return [...new Set(a)]};
+kidHome();showFeel();
+KB.push({k:['explicar','explico','entienda','entender','triste','llora','no quiere','enoja','hijo','nene'],a:'En la pestaña "Para el peque" está el Dr. Choclín con 4 actividades para él: un cuento que le explica por qué no puede comer TACC, un juego de comidas amigas, el detective del sello y qué decir si lo convidan. Lo ideal es hacerlas juntos, de a una por día.\n\nSi lo ves muy angustiado, contalo en la próxima consulta con su pediatra.'});
+if(synth&&synth.onvoiceschanged!==undefined)synth.onvoiceschanged=()=>{};
+
+// ===== ¿Lo puede comer? =====
+let cImg=null,ocrW=null;
+const SIMD=(()=>{try{return WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))}catch(e){return false}})();
+const absU=p=>new URL(p,location.href).href;
+const cOut=$('cOut'),cStat=$('cStat');
+const bar=v=>{$('cBarW').style.display=v==null?'none':'block';$('cBar').style.width=Math.round((v||0)*100)+'%'};
+$('cFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;cImg=f;const u=URL.createObjectURL(f);$('cPrev').src=u;$('cPrev').style.display='block';$('zImg').src=u;cOut.innerHTML='';cStat.textContent='Foto lista. Tocá Revisar.'};
+$('cPrev').onclick=()=>{$('zoom').classList.add('on');document.body.style.overflow='hidden'};
+$('zClose').onclick=()=>{$('zoom').classList.remove('on');document.body.style.overflow=''};
+function shrink(file,max){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k|0;c.height=im.height*k|0;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.9)};im.onerror=rej;im.src=URL.createObjectURL(file)})}
+function verdict(kind,title,body){const d=document.createElement('div');d.className='verd v-'+kind;const h=document.createElement('h3');h.textContent=title;d.appendChild(h);(Array.isArray(body)?body:[body]).forEach(t=>{if(!t)return;const p=document.createElement('p');p.style.margin='4px 0';p.textContent=t;d.appendChild(p)});cOut.appendChild(d);if(cOut.children.length===1)setTimeout(()=>{try{d.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},50);return d}
+function readBig(txt,label){if(!txt||!txt.trim())return;const l=document.createElement('p');l.style.cssText='margin:14px 0 0;font-weight:900';l.textContent=label;const p=document.createElement('div');p.className='ocrtxt';p.textContent=txt.trim();cOut.appendChild(l);cOut.appendChild(p)}
+function anmatLink(name){const a=document.createElement('a');a.className='wa';a.style.background='var(--teal)';a.href='https://listadoalg.anmat.gob.ar/Home';a.target='_blank';a.rel='noopener';a.textContent=name?`Buscar "${name}" en el listado de ANMAT`:'Buscar en el listado oficial de ANMAT';cOut.appendChild(a)}
+const NO_T='❌ No es apto';const OK_T='✅ Tiene el sello oficial';const DUD_T='⚠️ No pude confirmarlo';
+async function loadOcr(){
+  if(ocrW)return ocrW;
+  if(!window.Tesseract)await new Promise((res,rej)=>{const s=document.createElement('script');s.src='tesseract.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+  ocrW=await Tesseract.createWorker('spa',1,{workerPath:absU('w.js'),workerBlobURL:false,corePath:absU(SIMD?'tesseract-core-simd-lstm.js':'tesseract-core-lstm.js'),langPath:absU('./'),cacheMethod:'none',gzip:true,
+    logger:m=>{if(m.status==='recognizing text'){cStat.textContent='Leyendo la etiqueta…';bar(m.progress)}else{cStat.textContent='Preparando el lector (solo la primera vez)…';bar(m.progress*.9)}}});
+  return ocrW;
+}
+async function ocrCheck(name){
+  cStat.textContent='Preparando el lector…';bar(0);
+  const img=await shrink(cImg,1800);const w=await loadOcr();const {data}=await w.recognize(img);bar(null);cStat.textContent='';
+  const raw=data.text||'',t=nz(raw),clean=t.replace(/sin gluten|libre de gluten|sin t\.?a\.?c\.?c\.?|no contiene gluten|apto (para )?celiacos?/g,' ');
+  const red=[...new Set((clean.match(/\b(trigo|avena|cebada|centeno|malta)\b|\bgluten\b/g)||[]))];
+  const traz=/puede contener[^.]{0,80}(gluten|trigo|avena|cebada|centeno)|trazas de (gluten|trigo)|planta que (procesa|elabora)[^.]{0,60}(trigo|gluten)/.test(clean);
+  const seal=/sin gluten|sin t\.?a\.?c\.?c|libre de gluten/.test(t);
+  if(red.length||traz){verdict('no',NO_T,[traz?'La etiqueta dice que puede contener gluten o trigo (trazas).':'',red.length?`Leí en la etiqueta: ${red.join(', ')}.`:'','No se lo des.'])}
+  else if(seal){const d=verdict('dud','👀 Leí "sin gluten" en la etiqueta',['Ahora mirá vos el envase: ¿está el sello oficial? Es un círculo con espigas tachadas que dice SIN GLUTEN o SIN TACC.']);
+    const r=document.createElement('div');r.className='row';r.style.marginTop='8px';r.innerHTML='<button class="btn" id="cYes">Sí, veo el sello</button><button class="btn alt" id="cNo">No lo veo</button>';d.appendChild(r);
+    $('cYes').onclick=()=>{d.className='verd v-ok';d.querySelector('h3').textContent='✅ ¡Apto!';r.remove();const p=document.createElement('p');p.textContent='Tiene el sello oficial: se lo podés dar.';d.appendChild(p)};
+    $('cNo').onclick=()=>{d.querySelector('h3').textContent='⚠️ Sin el sello, mejor no';r.remove();const p=document.createElement('p');p.textContent='Que diga "sin gluten" no alcanza si no está el sello oficial. Buscalo en el listado de ANMAT.';d.appendChild(p)}}
+  else if(raw.replace(/\s/g,'').length<25)verdict('dud',DUD_T,['No pude leer bien la etiqueta. Probá otra foto más cerca, con buena luz y sin reflejos.','Mientras tanto, ante la duda, mejor no se lo des.']);
+  else verdict('dud',DUD_T,['No encontré el sello ni ingredientes con gluten en lo que pude leer.','Sin el sello oficial, mejor no se lo des. Buscalo en el listado de ANMAT.']);
+  readBig(raw,'Esto es lo que pude leer, en letra grande:');anmatLink(name);
+  const n=document.createElement('p');n.className='note';n.textContent='El lector automático puede equivocarse con letras chicas o envases curvos. El sello en el envase y el listado de ANMAT son los que mandan.';cOut.appendChild(n);
+}
+const VIS=`Sos un asistente que lee etiquetas de alimentos en Argentina para una familia con un nene celíaco. Mirá la foto de la etiqueta con mucho cuidado.
+El sello oficial es un círculo con espigas tachadas; el nuevo dice "SIN GLUTEN" y el viejo "SIN TACC" (los dos valen). Un texto suelto como "gluten free" u otros logos NO cuentan como sello.
+Respondé SOLO con JSON, sin texto extra, con esta forma:
+{"sello":"sin_gluten"|"sin_tacc"|"no"|"no_se_ve","contiene":["ingredientes con trigo, avena, cebada, centeno, malta o gluten que leas"],"trazas":true|false,"legible":true|false,"producto":"nombre si se lee","texto":"transcribí tal cual la lista de ingredientes y las advertencias (Contiene / Puede contener), si se leen"}
+"trazas" es true si dice que puede contener gluten, trigo, avena, cebada o centeno, o que se elabora en una planta que los procesa.
+No inventes nada: si algo no se lee, usá "no_se_ve", "legible": false y dejá vacío lo que no veas.`;
+async function aiImage(s,name){
+  cStat.textContent='Choclín está mirando la foto…';bar(.3);
+  const img=await shrink(cImg,1600);
+  const r=await s.json(VIS+(name?`\nLa familia dice que el producto es: ${name}`:''),{images:[img],cache:false});bar(null);cStat.textContent='';
+  const con=Array.isArray(r.contiene)?r.contiene.filter(Boolean):[];
+  if(con.length||r.trazas===true)verdict('no',NO_T,[r.trazas?'La etiqueta dice que puede contener gluten o trigo (trazas).':'',con.length?'Tiene: '+con.join(', ')+'.':'','No se lo des.']);
+  else if(r.sello==='sin_gluten'||r.sello==='sin_tacc')verdict('ok',OK_T,[`Veo el sello oficial "${r.sello==='sin_gluten'?'SIN GLUTEN':'SIN TACC'}".`,'Confirmalo vos también en el envase: tiene que ser el círculo con espigas tachadas.']);
+  else verdict('dud',DUD_T,[r.legible===false?'La foto no se lee bien. Probá otra más cerca, con luz y sin reflejos.':'No veo el sello oficial en la foto.','Sin el sello, mejor no se lo des. Buscalo en el listado de ANMAT.']);
+  readBig(r.texto,'Lo que dice la etiqueta, en letra grande:');anmatLink(name||r.producto);
+  const n=document.createElement('p');n.className='note';n.textContent='Revisión hecha con IA: puede equivocarse. El sello en el envase y el listado de ANMAT son los que mandan.';cOut.appendChild(n);
+}
+async function aiName(s,name){
+  cStat.textContent='Choclín está buscando…';bar(.3);
+  const r=await s(`Una familia en Argentina con un nene celíaco pregunta si el producto "${name}" es apto (libre de gluten). Buscá si figura en el Listado Integrado de Alimentos Libres de Gluten de ANMAT o si la marca confirma que lleva el sello oficial. Respondé en español rioplatense, en 3 a 5 renglones simples, sin markdown. Solo decí que es apto si una fuente oficial o la marca lo confirma para ESE producto y sabor exacto. Si no encontrás confirmación clara, decí que no pudiste confirmarlo y que no se lo den hasta ver el sello en el envase. No inventes.`,{webSearch:true,cache:false});
+  bar(null);cStat.textContent='';
+  const d=verdict('dud','🔎 Lo que encontré',r.text);
+  (r.sources||[]).slice(0,4).forEach(x=>{if(!/^https?:\/\//.test(x.url))return;const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener';a.textContent=x.title||x.url;a.style.cssText='display:block;margin-top:6px;color:inherit;font-weight:700';d.appendChild(a)});
+  const p=document.createElement('p');p.style.fontWeight='800';p.textContent='Igual, mirá que el envase tenga el sello oficial antes de dárselo.';d.appendChild(p);
+  anmatLink(name);
+}
+$('cGo').onclick=async()=>{
+  const name=$('cName').value.trim();
+  if(!cImg&&!name){toast('Sacá una foto o escribí el nombre del producto');return}
+  cOut.innerHTML='';$('cGo').disabled=true;
+  try{
+    const s=aiP?await aiP.catch(()=>null):null;let lim={};if(s){try{lim=await s.limits()||{}}catch(e){}}
+    if(cImg){
+      if(s&&lim.images){try{await aiImage(s,name);return}catch(e){cOut.innerHTML='';}}
+      try{await ocrCheck(name)}catch(e){bar(null);cStat.textContent='';verdict('dud',DUD_T,['No pude leer la foto en este celular.','Ante la duda, mejor no se lo des. Buscalo en el listado de ANMAT.']);anmatLink(name)}
+    }else{
+      if(s&&lim.webSearch){try{await aiName(s,name);return}catch(e){cOut.innerHTML=''}}
+      verdict('dud','Buscalo en el listado oficial',[`Desde acá no puedo buscar productos por nombre. Buscá "${name}" en el listado de ANMAT: si aparece, es apto.`,'Si no aparece o no estás segura, sacale una foto a la etiqueta y la reviso.']);anmatLink(name);
+    }
+  }finally{$('cGo').disabled=false;bar(null)}
+};
+KB.push({k:['foto','etiqueta','escane','kiosco','marca','nombre del producto','leer'],a:'En la pestaña "¿Lo puede comer?" sacale una foto a la etiqueta o escribí el nombre del producto. Te marco si veo el sello y los ingredientes con gluten, y te muestro la letra chiquita en grande.\n\nY si no estás segura: ante la duda, no. El listado oficial de ANMAT (listadoalg.anmat.gob.ar) es el que manda.'});
+
+// ===== Presupuesto =====
+const ITEMS=[['premezcla','Premezcla (1 kg)'],['fecula','Fécula de mandioca (1 kg)'],['pollo','Pollo / pechuga (1 kg)'],['carne','Carne picada (1 kg)'],['huevos','Huevos (maple de 30)'],['leche','Leche (1 litro)'],['yogur','Yogur (1 kg)'],['queso','Queso / mozzarella (1 kg)'],['manteca','Manteca (1 kg)'],['aceite','Aceite (1 litro)'],['azucar','Azúcar (1 kg)'],['arroz','Arroz (1 kg)'],['polenta','Polenta (1 kg)'],['fideos','Fideos sin gluten (1 kg)'],['lentejas','Lentejas (1 kg)'],['pure','Puré de tomate (1 caja)'],['papa','Papa (1 kg)'],['verdura','Verdura: cebolla, zanahoria, calabaza (1 kg)'],['fruta','Fruta de estación (1 kg)']];
+// kilos/litros/unidades de cada insumo por receta completa (aproximado)
+const RC={chipa:{fecula:.25,queso:.25,huevos:1,manteca:.05,leche:.06},panq:{fruta:.3,huevos:2},arroz:{arroz:.2,pollo:.3,verdura:.25,queso:.03,aceite:.015},tort:{papa:.8,huevos:4,verdura:.15,queso:.05,aceite:.03},mila:{pollo:.5,huevos:2,premezcla:.1,aceite:.015},pol:{polenta:.2,carne:.3,verdura:.2,pure:1,queso:.03,leche:.5},burg:{carne:.5,huevos:1,papa:.5,verdura:.6,leche:.12,manteca:.015},pizz:{polenta:.2,pure:.5,queso:.2},bud:{fruta:.25,huevos:2,aceite:.08,azucar:.1,premezcla:.2},pan:{premezcla:.5,huevos:2,aceite:.04},noq:{papa:1,huevos:1,fecula:.2},emp:{premezcla:.3,huevos:3,manteca:.06,carne:.4,verdura:.3},torta:{huevos:4,azucar:.12,premezcla:.12,leche:.4},muf:{huevos:4,verdura:.3,queso:.13,premezcla:.04},nug:{pollo:.5,huevos:1,premezcla:.06,queso:.02},lent:{lentejas:.2,verdura:.25,huevos:1,queso:.05,premezcla:.03},hel:{yogur:.38,fruta:.2},fideos:{fideos:.32,pure:1,verdura:.2,queso:.03,aceite:.015},pizza:{premezcla:.3,pure:.5,queso:.25,aceite:.03},galle:{premezcla:.25,manteca:.1,azucar:.1,huevos:1}};
+const MAINS=['arroz','tort','mila','pol','burg','pizz','noq','emp','nug','lent','fideos','pizza'],SNACK=['chipa','bud','muf','galle','panq'];
+let PR={};try{PR=JSON.parse(localStorage.getItem('sintacc-precios')||'{}')}catch(e){}
+try{const b=JSON.parse(localStorage.getItem('sintacc-presu')||'{}');if(b.bud)$('bBud').value=b.bud;if(b.per)$('bPer').value=b.per}catch(e){}
+const money=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const unitP=k=>{const v=+PR[k];if(!(v>0))return null;return k==='huevos'?v/30:v};
+const portions=r=>{const m=String(r.p).match(/\d+/);return m?+m[0]:4};
+function recCost(id){let t=0,miss=[];for(const[k,q]of Object.entries(RC[id]||{})){const u=unitP(k);if(u==null)miss.push(k);else t+=u*q}return{t,miss}}
+$('bPrices').innerHTML=ITEMS.map(([k,l])=>`<label for="pr-${k}"><span>${l}</span><input id="pr-${k}" data-k="${k}" type="number" inputmode="numeric" min="0" placeholder="$"></label>`).join('');
+$('bPrices').querySelectorAll('input').forEach(i=>{if(PR[i.dataset.k])i.value=PR[i.dataset.k];i.addEventListener('input',()=>{PR[i.dataset.k]=i.value;try{localStorage.setItem('sintacc-precios',JSON.stringify(PR))}catch(e){}renderBudget()})});
+['bBud','bPer'].forEach(id=>$(id).addEventListener('input',()=>{try{localStorage.setItem('sintacc-presu',JSON.stringify({bud:$('bBud').value,per:$('bPer').value}))}catch(e){}renderBudget()}));
+function renderBudget(){
+  const out=$('bRes'),per=+$('bPer').value||1,bud=+$('bBud').value||0;
+  const rows=[...MAINS,...SNACK].map(id=>{const r=R.find(x=>x.id===id),c=recCost(id);return{id,r,c,pp:c.t/portions(r)}});
+  const ok=rows.filter(x=>!x.c.miss.length).sort((a,b)=>a.pp-b.pp);
+  const filled=Object.values(PR).filter(v=>+v>0).length;
+  if(!filled){out.innerHTML='<h2 class="s">Lo que rinde más</h2><p style="margin:0;color:var(--soft)">Cargá algunos precios arriba y te muestro qué recetas salen más baratas por porción y cuánto gastarías en la semana.</p>';return}
+  const max=Math.max(...ok.map(x=>x.pp),1);
+  let html='<h2 class="s">🏆 Las recetas que más rinden</h2>';
+  html+=ok.length?`<div class="cheap">${ok.slice(0,8).map(x=>`<a data-r="${x.id}">${x.r.n}</a><b>${money(x.pp)} <span style="font-weight:600;color:var(--soft)">por porción</span></b><div class="bar2"><i style="width:${Math.max(6,x.pp/max*100)}%"></i></div>`).join('')}</div>`:'<p>Todavía faltan precios para calcular alguna receta.</p>';
+  const mains=ok.filter(x=>MAINS.includes(x.id)),snacks=ok.filter(x=>SNACK.includes(x.id));
+  const pan=recCost('pan');
+  const lackW=[];if(!mains.length)lackW.push('platos principales');if(pan.miss.length)lackW.push('pan');if(unitP('leche')==null)lackW.push('leche');if(unitP('fruta')==null)lackW.push('fruta');
+  if(lackW.length){html+=`<p style="margin-top:14px;color:var(--soft)">Para calcular la semana completa me faltan precios de: ${lackW.join(', ')}.</p>`}
+  else{
+    const need=14*per;let por=0,cost=0,pick=[],i=0;const top=mains.slice(0,Math.min(5,mains.length));
+    while(por<need){const m=top[i%top.length];pick.push(m);por+=portions(m.r);cost+=m.c.t;i++}
+    const loaves=Math.ceil(per*14/12),panC=loaves*pan.t,lecheC=per*3.5*unitP('leche'),frutaC=per*1.5*unitP('fruta');
+    const sn=snacks[0];const snC=sn?Math.ceil(per*7/portions(sn.r))*sn.c.t:0;
+    const total=cost+panC+lecheC+frutaC+snC;
+    const cnt={};pick.forEach(m=>{const k=m.r.n;cnt[k]=cnt[k]||[0,portions(m.r)];cnt[k][0]++});
+    html+=`<h2 class="s" style="margin-top:20px">📅 Semana económica ${per>1?`para ${per}`:'para el peque'}</h2>
+    <div class="bigsum">${money(total)}</div><p style="margin:2px 0 10px;color:var(--soft)">estimado para almuerzos, cenas, desayunos y meriendas</p>`;
+    if(bud){const d=bud-total;html+=`<div class="verd ${d>=0?'v-ok':'v-dud'}" style="margin:0 0 12px"><h3 style="font-size:20px">${d>=0?`✅ Te alcanza y te sobran ${money(d)}`:`⚠️ Te faltan ${money(-d)}`}</h3>${d<0?'<p style="margin:4px 0">Probá repetir más las recetas más baratas de arriba, sumar arroz, polenta o huevo, y comprar fruta de estación.</p>':''}</div>`}
+    html+=`<ul class="l">${Object.entries(cnt).map(([n,c])=>`<li><b>${n}</b> ×${c[0]} (${c[0]*c[1]} porciones)</li>`).join('')}<li><b>Pan de molde casero</b> ×${loaves}</li>${sn?`<li><b>${sn.r.n}</b> para las meriendas</li>`:''}<li>Leche y fruta de estación</li></ul>`;
+  }
+  html+='<p class="note">Son cuentas aproximadas con tus precios y las cantidades de cada receta. No incluyen sal, condimentos ni gas.</p>';
+  out.innerHTML=html;
+  out.querySelectorAll('[data-r]').forEach(a=>a.onclick=()=>openR(a.dataset.r));
+}
+
+window.__em=EM;renderRec();
+renderMenu();renderSess();
+renderRec();updCnt();
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({tab:st.tab,lv:st.lv}));
+h?.ready?.(d=>{if(d?.lv){st.lv=d.lv;renderRec()}if(d?.tab)tab(d.tab)});
+}
+</script>
+</body>
+</html>
